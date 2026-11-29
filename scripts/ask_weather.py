@@ -1,6 +1,7 @@
 """Run the weather agent on one question and print every step."""
 
 import sys
+from pathlib import Path
 
 from dotenv import load_dotenv
 
@@ -16,7 +17,9 @@ def field(block, name):
 
 def main() -> None:
     question = " ".join(sys.argv[1:]) or "What are conditions at Phoenix right now?"
-    result = run_agent(question, LLMClient())
+    result = run_agent(
+        question, LLMClient(), trace_path=Path("logs/agent_traces.jsonl")
+    )
 
     for message in result.messages:
         if isinstance(message["content"], str):
@@ -34,7 +37,10 @@ def main() -> None:
                 flag = " (ERROR)" if block.get("is_error") else ""
                 print(f"\nTOOL RESULT{flag}: {block['content'][:400]}")
 
-    print(f"\n--- {result.stop_reason} after {result.steps} step(s)")
+    print(
+        f"\n--- {result.stop_reason} after {result.steps} step(s) | "
+        f"run {result.run_id} | ${result.cost_usd:.6f}"
+    )
 
 
 if __name__ == "__main__":
