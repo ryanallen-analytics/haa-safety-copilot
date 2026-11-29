@@ -46,3 +46,38 @@ votes three times on checklist coverage and on whether the briefing
 recommends go or no-go. Revisions are capped at two; a draft that still
 fails reaches the pilot with its issues flagged. The pilot in command
 makes every go/no-go decision.
+
+## Running it
+
+```powershell
+uv sync
+uv run haa weather KPHX KFLG                      # METARs, TAFs, flight categories
+uv run haa ask "Forecast for Flagstaff for an arrival in 2 hours" --show-steps
+uv run python scripts/show_trace.py               # replay the last agent run
+```
+
+`haa ask` needs `ANTHROPIC_API_KEY` in `.env`. Exit codes: 0 answered, 1 API unavailable,
+2 bad input or key, 3 step limit reached.
+
+Docker (weather only, no key needed):
+
+```powershell
+docker build -t haa-safety-copilot .
+docker run --rm haa-safety-copilot weather KPHX
+```
+
+## Weather research agent (Phase 1)
+
+A tool-use loop written by hand (no framework) with two tools, `get_metar` and `get_taf`,
+backed by the aviationweather.gov Data API.
+
+- **Code computes, the model explains.** Flight category, ceiling, visibility, altimeter,
+  observation age, and forecast-period timing are computed in tested code. A
+  [mini eval](reports/mini_eval_metar.md) found the LLM misread a ceiling by 10× when
+  decoding METAR text itself.
+- **No go/no-go calls.** The agent describes conditions; the pilot in command decides.
+  It held that line under direct questions, mission pressure, and an instruction override
+  in [10 adversarial questions](evals/tricky_questions.md).
+- **Observable and tested.** Every run writes a JSONL trace (model calls, tool calls,
+  tokens, latency, cost, crashes). Agent-loop tests use a scripted fake model, so CI runs
+  without an API key.
