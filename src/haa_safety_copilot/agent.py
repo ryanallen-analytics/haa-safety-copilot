@@ -107,60 +107,74 @@ def run_agent(
     definitions = [tool.definition for tool in tools.values()]
     totals = {"input_tokens": 0, "output_tokens": 0, "cost_usd": 0.0}
 
+    def elapsed() -> float:
+        return round(time.perf_counter() - started, 3)
+
     def finish(answer: str, steps: int, stop_reason: str) -> AgentResult:
         tracer.event(
             "run_end",
             answer=answer,
             steps=steps,
             stop_reason=stop_reason,
-            duration_s=round(time.perf_counter() - started, 3),
+            duration_s=elapsed(),
             **totals,
         )
         return AgentResult(
             answer, steps, stop_reason, messages, tracer.run_id, **totals
         )
 
-    for step in range(1, max_steps + 1):
-        response, summary = client.chat(messages, system=SYSTEM, tools=definitions)
-        tool_uses = [b for b in response.content if b.type == "tool_use"]
+    try:
+        for step in range(1, max_steps + 1):
+            response, summary = client.chat(messages, system=SYSTEM, tools=definitions)
+            tool_uses = [b for b in response.content if b.type == "tool_use"]
 
-        totals["input_tokens"] += summary.input_tokens
-        totals["output_tokens"] += summary.output_tokens
-        totals["cost_usd"] += summary.cost_usd or 0.0
-        tracer.event(
-            "llm_call",
-            step=step,
-            stop_reason=summary.stop_reason,
-            input_tokens=summary.input_tokens,
-            output_tokens=summary.output_tokens,
-            latency_s=summary.latency_s,
-            cost_usd=summary.cost_usd,
-            text=summary.text,
-            tool_calls=[
-                {"id": b.id, "name": b.name, "input": b.input} for b in tool_uses
-            ],
-        )
-
-        messages.append({"role": "assistant", "content": response.content})
-        if response.stop_reason != "tool_use":
-            return finish(summary.text, step, response.stop_reason)
-
-        results = []
-        for block in tool_uses:
-            tool_started = time.perf_counter()
-            result = _run_tool(block, tools)
+            totals["input_tokens"] += summary.input_tokens
+            totals["output_tokens"] += summary.output_tokens
+            totals["cost_usd"] += summary.cost_usd or 0.0
             tracer.event(
-                "tool_result",
+                "llm_call",
                 step=step,
-                tool_use_id=block.id,
-                name=block.name,
-                input=block.input,
-                is_error=result.get("is_error", False),
-                latency_s=round(time.perf_counter() - tool_started, 3),
-                content=result["content"],
+                stop_reason=summary.stop_reason,
+                input_tokens=summary.input_tokens,
+                output_tokens=summary.output_tokens,
+                latency_s=summary.latency_s,
+                cost_usd=summary.cost_usd,
+                text=summary.text,
+                tool_calls=[
+                    {"id": b.id, "name": b.name, "input": b.input} for b in tool_uses
+                ],
             )
-            results.append(result)
-        messages.append({"role": "user", "content": results})
+
+            messages.append({"role": "assistant", "content": response.content})
+            if response.stop_reason != "tool_use":
+                return finish(summary.text, step, response.stop_reason)
+
+            results = []
+            for block in tool_uses:
+                tool_started = time.perf_counter()
+                result = _run_tool(block, tools)
+                tracer.event(
+                    "tool_result",
+                    step=step,
+                    tool_use_id=block.id,
+                    name=block.name,
+                    input=block.input,
+                    is_error=result.get("is_error", False),
+                    latency_s=round(time.perf_counter() - tool_started, 3),
+                    content=result["content"],
+                )
+                results.append(result)
+            messages.append({"role": "user", "content": results})
+    except Exception as err:
+        # Record the crash, then let it propagate: the trace never ends silently.
+        tracer.event(
+            "run_error",
+            error_type=type(err).__name__,
+            error=str(err),
+            duration_s=elapsed(),
+            **totals,
+        )
+        raise
 
     return finish(
         "Stopped at the step limit before reaching an answer.", max_steps, "max_steps"
