@@ -69,11 +69,13 @@ GET_TAF = {
         "that are null in a TEMPO or PROB period as unchanged from the prevailing "
         "one. Each period has start and end times in UTC and in hours from now, a "
         "flight category computed by code, ceiling, cloud layers, visibility, "
-        "wind, and forecast weather. To ask about a specific time, pass "
-        "hours_from_now (for example 1.5 for an arrival in 90 minutes); each "
-        "period then gets covers_requested_time, computed by code. Many smaller "
-        "airports do not issue TAFs; those stations are listed under 'no_data'. "
-        "Use 4-character ICAO codes."
+        "wind, and forecast weather. TAF visibility above 6 statute miles is "
+        "always written P6SM (6 or more), so a TAF's '6 or more' is not a drop "
+        "from a METAR's 10 SM; never present it as a change in visibility. To "
+        "ask about a specific time, pass hours_from_now (for example 1.5 for an "
+        "arrival in 90 minutes); each period then gets covers_requested_time, "
+        "computed by code. Many smaller airports do not issue TAFs; those "
+        "stations are listed under 'no_data'. Use 4-character ICAO codes."
     ),
     "input_schema": {
         "type": "object",
