@@ -18,39 +18,26 @@ def period(start_h: int, end_h: int, change: str | None = None, **fields) -> dic
     }
 
 
+def layer(cover: str, base: int) -> dict:
+    return {"cover": cover, "base": base}
+
+
 TAF = TafReport.model_validate(
     {
         "icaoId": "KFLG",
+        "issueTime": "2026-11-28T23:20:00Z",
         "rawTAF": (
             "TAF KFLG 282320Z 2900/3000 VRB03KT P6SM FEW060 "
             "FM290200 04006KT P6SM BKN008 TEMPO 2904/2908 2SM -SN BR OVC004 "
-            "FM291200 06010G18KT P6SM FEW130"
+            "FM291200 06010G18KT P6SM FEW130 WS020/22040KT"
         ),
         "fcsts": [
+            period(0, 2, wdir="VRB", wspd=3, visib="6+", clouds=[layer("FEW", 6000)]),
             period(
-                0,
-                2,
-                wdir="VRB",
-                wspd=3,
-                visib="6+",
-                clouds=[{"cover": "FEW", "base": 6000}],
+                2, 12, "FM", wdir=40, wspd=6, visib="6+", clouds=[layer("BKN", 800)]
             ),
             period(
-                2,
-                12,
-                "FM",
-                wdir=40,
-                wspd=6,
-                visib="6+",
-                clouds=[{"cover": "BKN", "base": 800}],
-            ),
-            period(
-                4,
-                8,
-                "TEMPO",
-                visib=2,
-                wxString="-SN BR",
-                clouds=[{"cover": "OVC", "base": 400}],
+                4, 8, "TEMPO", visib=2, wxString="-SN BR", clouds=[layer("OVC", 400)]
             ),
             period(
                 12,
@@ -60,7 +47,10 @@ TAF = TafReport.model_validate(
                 wspd=10,
                 wgst=18,
                 visib="6+",
-                clouds=[{"cover": "FEW", "base": 13000}],
+                clouds=[layer("FEW", 13000)],
+                wshearHgt=2000,
+                wshearDir=220,
+                wshearSpd=40,
             ),
         ],
     }
@@ -109,3 +99,19 @@ def test_stations_without_a_taf_are_listed(monkeypatch):
 
 def test_registry_offers_both_tools():
     assert set(tools.TOOLS) == {"get_metar", "get_taf"}
+
+
+def test_wind_shear_is_decoded_with_a_code_written_summary():
+    periods = tools.summarize_taf(TAF, NOW)["periods"]
+
+    assert periods[3]["wind_shear"] == {
+        "height_ft_agl": 2000,
+        "wind_direction": 220,
+        "wind_speed_kt": 40,
+        "summary": "low-level wind shear forecast at 2,000 ft AGL: wind 220 at 40 kt",
+    }
+    assert [p["wind_shear"] for p in periods[:3]] == [None, None, None]
+
+
+def test_issue_time_is_returned():
+    assert tools.summarize_taf(TAF, NOW)["issued_utc"] == "2026-11-28T23:20:00+00:00"
