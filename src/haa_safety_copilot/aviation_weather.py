@@ -53,6 +53,7 @@ class MetarReport(Conditions):
     temp_c: float | None = Field(None, alias="temp")
     dewpoint_c: float | None = Field(None, alias="dewp")
     altimeter_hpa: float | None = Field(None, alias="altim")  # API reports hPa
+    elevation_m: float | None = Field(None, alias="elev")  # station elevation, meters
 
 
 class TafPeriod(Conditions):

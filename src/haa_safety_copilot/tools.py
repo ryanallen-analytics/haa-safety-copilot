@@ -4,6 +4,11 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 
+from haa_safety_copilot.altitude import (
+    DENSITY_ALTITUDE_METHOD,
+    HPA_PER_INHG,
+    altitude_figures,
+)
 from haa_safety_copilot.aviation_weather import (
     CloudLayer,
     MetarReport,
@@ -14,7 +19,6 @@ from haa_safety_copilot.aviation_weather import (
 )
 from haa_safety_copilot.flight_conditions import assess
 
-HPA_PER_INHG = 33.8639
 MAX_FORECAST_HOURS = 30
 
 
@@ -40,13 +44,16 @@ GET_METAR = {
         "computed by code: observation time (UTC) and age in minutes, flight "
         "category (VFR, MVFR, IFR, LIFR), ceiling, cloud layers, visibility, "
         "wind, temperature, dewpoint and their spread, altimeter in inches of "
-        "mercury, and reported weather. report_source states whether a human "
-        "observer augmented the report; repeat it as written. maintenance_flag is "
-        "true when the raw report ends with '$', meaning the station's sensors "
-        "need maintenance. Use it for current conditions only; use get_taf for "
-        "forecasts. Stations with no recent report are listed under 'no_data'. "
-        "Use 4-character ICAO codes; most US airports are 'K' plus the 3-letter "
-        "code (PHX -> KPHX)."
+        "mercury, reported weather, and the station's field elevation, pressure "
+        "altitude, and density altitude in feet. density_altitude_method says how "
+        "density altitude was computed; state it when you report density "
+        "altitude, and never compute altitudes or use remembered elevations "
+        "yourself. report_source states whether a human observer augmented the "
+        "report; repeat it as written. maintenance_flag is true when the raw "
+        "report ends with '$', meaning the station's sensors need maintenance. "
+        "Use it for current conditions only; use get_taf for forecasts. Stations "
+        "with no recent report are listed under 'no_data'. Use 4-character ICAO "
+        "codes; most US airports are 'K' plus the 3-letter code (PHX -> KPHX)."
     ),
     "input_schema": {
         "type": "object",
@@ -148,6 +155,7 @@ def summarize_metar(report: MetarReport, now: datetime) -> dict:
     altimeter = None
     if report.altimeter_hpa is not None:
         altimeter = round(report.altimeter_hpa / HPA_PER_INHG, 2)
+    figures = altitude_figures(report.elevation_m, report.altimeter_hpa, report.temp_c)
 
     return {
         "station": report.icao_id,
@@ -166,6 +174,10 @@ def summarize_metar(report: MetarReport, now: datetime) -> dict:
         "dewpoint_c": report.dewpoint_c,
         "temp_dewpoint_spread_c": spread,
         "altimeter_inhg": altimeter,
+        "field_elevation_ft": figures.field_elevation_ft if figures else None,
+        "pressure_altitude_ft": figures.pressure_altitude_ft if figures else None,
+        "density_altitude_ft": figures.density_altitude_ft if figures else None,
+        "density_altitude_method": DENSITY_ALTITUDE_METHOD,
         "reported_weather": list(conditions.reported_weather),
         "report_source": (
             "fully automated (AUTO): no human observer checked this report"

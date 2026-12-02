@@ -1,6 +1,6 @@
 FROM python:3.13-slim
 
-# uv, copied from its official image (pin this to your local uv version)
+# uv, copied from its official image (pinned to the local uv version)
 COPY --from=ghcr.io/astral-sh/uv:0.13.5 /uv /uvx /bin/
 
 WORKDIR /app
@@ -17,8 +17,10 @@ RUN uv sync --locked --no-dev
 
 ENV PATH="/app/.venv/bin:$PATH"
 
-# Run as an unprivileged user, not root
-RUN useradd --create-home appuser
+# Unprivileged user that can write only its own logs directory
+RUN useradd --create-home appuser \
+    && mkdir -p /app/logs \
+    && chown appuser /app/logs
 USER appuser
 
 ENTRYPOINT ["haa"]
