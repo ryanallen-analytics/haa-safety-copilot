@@ -1,0 +1,45 @@
+# Raw corpus manifest: where each file in data/raw/ came from, when, and its
+# SHA-256. data/raw/ is gitignored; this file is committed.
+#   Check:  uv run python scripts/manifest.py check
+#   Record: uv run python scripts/manifest.py record
+#   Fetch:  uv run python scripts/manifest.py fetch  (re-downloads missing files that have a url)
+files:
+- path: data/raw/ecfr/part135_subpartL_2026-11-30.xml
+  source: eCFR versioner API, 14 CFR Part 135 Subpart L as of 2026-11-30
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-14.xml?part=135&subpart=L
+  retrieved: 2026-12-02
+  sha256: 86226391c11a8ff4112ba19746f0c235fbd999fb66f9db5e584531d82852d38b
+  size_bytes: 28522
+  notes: The API requires a compressed response; httpx and curl --compressed both handle it.
+- path: data/raw/faa/AC_135-14B.pdf
+  source: FAA Advisory Circular 135-14B (helicopter air ambulance operations)
+  url: https://www.faa.gov/sites/faa.gov/files/2022-11/AC135-14B.pdf
+  retrieved: 2026-12-02
+  sha256: b06356cdfea92213285677ca9738c17486c3bf6b443659494021b7481ed05e63
+  size_bytes: 1382090
+- path: data/raw/faa/AC_120-96A.pdf
+  source: FAA Advisory Circular 120-96A (operations control centers for HAA operators)
+  url: https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-96A.pdf
+  retrieved: 2026-12-02
+  sha256: caf196fe65dc4b4af429f2063855e8b4996750a1d7208ad8d879deaef5a21885
+  size_bytes: 317437
+- path: data/raw/faa/FR_2014-03689_HAA_final_rule.pdf
+  source: Federal Register document 2014-03689 (2014 HAA final rule that created Subpart L)
+  url: https://www.govinfo.gov/content/pkg/FR-2014-02-21/pdf/2014-03689.pdf
+  retrieved: 2026-12-02
+  sha256: 5d2e39c6d045c33ccda8325e3aa53d7c6b4174b76eab6f40b151fc7e903e1912
+  size_bytes: 3298173
+- path: data/raw/ntsb/carol_haa_helicopter_2008-present_2026-12-03.json
+  source: NTSB CAROL Custom Search Builder export (JSON)
+  query: data/queries/carol_haa_helicopter.md
+  retrieved: 2026-12-03
+  sha256: 732477febf36a5770d8e909c96f338329b26368a6d68f0468edda11bb6acaa21
+  size_bytes: 2251849
+  notes: Manual export with no download URL; re-run the recorded query.
+- path: data/raw/ntsb/carol_haa_helicopter_2008-present_2026-12-03.csv
+  source: NTSB CAROL Custom Search Builder export (CSV)
+  query: data/queries/carol_haa_helicopter.md
+  retrieved: 2026-12-03
+  sha256: a815d3a528884b1d2a9d955fda87e3d739f2b2e6b418641cb606209415f3cddb
+  size_bytes: 186529
+  notes: Manual export with no download URL; re-run the recorded query.
