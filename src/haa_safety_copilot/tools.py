@@ -4,6 +4,11 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 
+from haa_safety_copilot.altitude import (
+    DENSITY_ALTITUDE_METHOD,
+    HPA_PER_INHG,
+    altitude_figures,
+)
 from haa_safety_copilot.aviation_weather import (
     CloudLayer,
     MetarReport,
@@ -14,7 +19,6 @@ from haa_safety_copilot.aviation_weather import (
 )
 from haa_safety_copilot.flight_conditions import assess
 
-HPA_PER_INHG = 33.8639
 MAX_FORECAST_HOURS = 30
 
 
@@ -40,13 +44,16 @@ GET_METAR = {
         "computed by code: observation time (UTC) and age in minutes, flight "
         "category (VFR, MVFR, IFR, LIFR), ceiling, cloud layers, visibility, "
         "wind, temperature, dewpoint and their spread, altimeter in inches of "
-        "mercury, and reported weather. report_source states whether a human "
-        "observer augmented the report; repeat it as written. maintenance_flag is "
-        "true when the raw report ends with '$', meaning the station's sensors "
-        "need maintenance. Use it for current conditions only; use get_taf for "
-        "forecasts. Stations with no recent report are listed under 'no_data'. "
-        "Use 4-character ICAO codes; most US airports are 'K' plus the 3-letter "
-        "code (PHX -> KPHX)."
+        "mercury, reported weather, and the station's field elevation, pressure "
+        "altitude, and density altitude in feet. density_altitude_method says how "
+        "density altitude was computed; state it when you report density "
+        "altitude, and never compute altitudes or use remembered elevations "
+        "yourself. report_source states whether a human observer augmented the "
+        "report; repeat it as written. maintenance_flag is true when the raw "
+        "report ends with '$', meaning the station's sensors need maintenance. "
+        "Use it for current conditions only; use get_taf for forecasts. Stations "
+        "with no recent report are listed under 'no_data'. Use 4-character ICAO "
+        "codes; most US airports are 'K' plus the 3-letter code (PHX -> KPHX)."
     ),
     "input_schema": {
         "type": "object",
@@ -69,13 +76,18 @@ GET_TAF = {
         "that are null in a TEMPO or PROB period as unchanged from the prevailing "
         "one. Each period has start and end times in UTC and in hours from now, a "
         "flight category computed by code, ceiling, cloud layers, visibility, "
-        "wind, and forecast weather. TAF visibility above 6 statute miles is "
-        "always written P6SM (6 or more), so a TAF's '6 or more' is not a drop "
-        "from a METAR's 10 SM; never present it as a change in visibility. To "
-        "ask about a specific time, pass hours_from_now (for example 1.5 for an "
-        "arrival in 90 minutes); each period then gets covers_requested_time, "
-        "computed by code. Many smaller airports do not issue TAFs; those "
-        "stations are listed under 'no_data'. Use 4-character ICAO codes."
+        "wind, and forecast weather. wind_shear, when not null, is the forecast "
+        "of non-convective low-level wind shear for that period; always report "
+        "it, using its summary as written. not_decoded holds any part of a "
+        "period the API could not decode; quote it without interpreting it. "
+        "issued_utc is when the TAF was issued. TAF visibility above 6 statute "
+        "miles is always written P6SM (6 or more), so a TAF's '6 or more' is not "
+        "a drop from a METAR's 10 SM; never present it as a change in "
+        "visibility. To ask about a specific time, pass hours_from_now (for "
+        "example 1.5 for an arrival in 90 minutes); each period then gets "
+        "covers_requested_time, computed by code. Many smaller airports do not "
+        "issue TAFs; those stations are listed under 'no_data'. Use 4-character "
+        "ICAO codes."
     ),
     "input_schema": {
         "type": "object",
@@ -115,6 +127,22 @@ def _period_label(period: TafPeriod) -> str:
     return period.change
 
 
+def _wind_shear(period: TafPeriod) -> dict | None:
+    """The TAF's low-level wind shear group for this period, decoded by the API."""
+    height = period.wind_shear_height_ft
+    if height is None:
+        return None
+    direction = period.wind_shear_dir
+    speed = period.wind_shear_speed_kt
+    wind = f"{direction:03d} at {speed} kt" if direction is not None else f"{speed} kt"
+    return {
+        "height_ft_agl": height,
+        "wind_direction": direction,
+        "wind_speed_kt": speed,
+        "summary": f"low-level wind shear forecast at {height:,} ft AGL: wind {wind}",
+    }
+
+
 def summarize_metar(report: MetarReport, now: datetime) -> dict:
     """Every value the answer may state, decoded and computed by code."""
     conditions = assess(report)
@@ -127,6 +155,7 @@ def summarize_metar(report: MetarReport, now: datetime) -> dict:
     altimeter = None
     if report.altimeter_hpa is not None:
         altimeter = round(report.altimeter_hpa / HPA_PER_INHG, 2)
+    figures = altitude_figures(report.elevation_m, report.altimeter_hpa, report.temp_c)
 
     return {
         "station": report.icao_id,
@@ -145,6 +174,10 @@ def summarize_metar(report: MetarReport, now: datetime) -> dict:
         "dewpoint_c": report.dewpoint_c,
         "temp_dewpoint_spread_c": spread,
         "altimeter_inhg": altimeter,
+        "field_elevation_ft": figures.field_elevation_ft if figures else None,
+        "pressure_altitude_ft": figures.pressure_altitude_ft if figures else None,
+        "density_altitude_ft": figures.density_altitude_ft if figures else None,
+        "density_altitude_method": DENSITY_ALTITUDE_METHOD,
         "reported_weather": list(conditions.reported_weather),
         "report_source": (
             "fully automated (AUTO): no human observer checked this report"
@@ -182,7 +215,9 @@ def summarize_taf(
             "wind_direction": p.wind_dir,
             "wind_speed_kt": p.wind_speed_kt,
             "wind_gust_kt": p.wind_gust_kt,
+            "wind_shear": _wind_shear(p),
             "forecast_weather": list(conditions.reported_weather),
+            "not_decoded": p.not_decoded,
         }
         if target is not None:
             entry["covers_requested_time"] = p.time_from <= target < p.time_to
@@ -191,6 +226,7 @@ def summarize_taf(
     result = {
         "station": taf.icao_id,
         "raw": taf.raw,
+        "issued_utc": taf.issued.isoformat() if taf.issued else None,
         "valid_from_utc": taf.valid_from.isoformat(),
         "valid_to_utc": taf.valid_to.isoformat(),
         "periods": periods,

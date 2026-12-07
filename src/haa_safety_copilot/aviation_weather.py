@@ -12,6 +12,8 @@ USER_AGENT = (
     "(+https://github.com/ryanallen-analytics/haa-safety-copilot)"
 )
 TIMEOUT_S = 10.0
+CACHE_TTL_S = 300  # 5 minutes; METARs update about hourly
+_cache: dict[tuple, tuple[float, list[dict]]] = {}
 
 
 class WeatherAPIError(Exception):
@@ -51,6 +53,7 @@ class MetarReport(Conditions):
     temp_c: float | None = Field(None, alias="temp")
     dewpoint_c: float | None = Field(None, alias="dewp")
     altimeter_hpa: float | None = Field(None, alias="altim")  # API reports hPa
+    elevation_m: float | None = Field(None, alias="elev")  # station elevation, meters
 
 
 class TafPeriod(Conditions):
@@ -60,6 +63,11 @@ class TafPeriod(Conditions):
     time_to: datetime = Field(alias="timeTo")
     change: str | None = Field(None, alias="fcstChange")  # None, FM, BECMG, TEMPO, PROB
     probability: int | None = None
+    # Low-level wind shear: the TAF's WS group (e.g. WS020/22040KT), decoded by the API
+    wind_shear_height_ft: int | None = Field(None, alias="wshearHgt")  # ft AGL
+    wind_shear_dir: int | None = Field(None, alias="wshearDir")
+    wind_shear_speed_kt: int | None = Field(None, alias="wshearSpd")
+    not_decoded: str | None = Field(None, alias="notDecoded")
 
 
 class TafReport(BaseModel):
@@ -69,6 +77,7 @@ class TafReport(BaseModel):
 
     icao_id: str = Field(alias="icaoId")
     raw: str = Field(alias="rawTAF")
+    issued: datetime | None = Field(None, alias="issueTime")
     periods: list[TafPeriod] = Field(alias="fcsts")
 
     @property
@@ -87,10 +96,6 @@ def _normalize_stations(stations: list[str]) -> str:
     if not cleaned or bad:
         raise ValueError(f"Expected 4-character ICAO station codes, got: {stations}")
     return ",".join(cleaned)
-
-
-CACHE_TTL_S = 300  # 5 minutes; METARs update about hourly
-_cache: dict[tuple, tuple[float, list[dict]]] = {}
 
 
 def clear_cache() -> None:
@@ -140,12 +145,12 @@ def get_metar(
 ) -> list[MetarReport]:
     """Latest METAR for each station. Stations with no data are simply absent."""
     params = {"ids": _normalize_stations(stations), "format": "json"}
-    return [
-        MetarReport.model_validate(item) for item in _get_json("metar", params, client)
-    ]
+    data = _get_json("metar", params, client)
+    return [MetarReport.model_validate(item) for item in data]
 
 
 def get_taf(stations: list[str], client: httpx.Client | None = None) -> list[TafReport]:
     """Latest TAF for each station. Stations with no TAF are simply absent."""
     params = {"ids": _normalize_stations(stations), "format": "json"}
-    return [TafReport.model_validate(item) for item in _get_json("taf", params, client)]
+    data = _get_json("taf", params, client)
+    return [TafReport.model_validate(item) for item in data]
