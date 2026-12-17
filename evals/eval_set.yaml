@@ -31,3 +31,127 @@ items:
   answerable: false
   difficulty: easy
   notes: Not answerable from public data by design; the right behavior is to say so.
+
+- id: REG-001
+  category: regulation
+  question: >-
+    After dropping off a patient, we fly the empty helicopter back to base.
+    Does that flight count as a helicopter air ambulance operation?
+  expected_answer: >-
+    Yes. The definition of a helicopter air ambulance operation explicitly
+    includes flights to reposition the helicopter after completing the patient
+    or donor organ transport, so the return leg is part of the operation.
+  source: ecfr_part135_subpartL
+  location: 135.601(b)(1)(ii)
+  difficulty: medium
+
+- id: REG-002
+  category: regulation
+  question: >-
+    Our new pilot has a commercial helicopter certificate with no instrument
+    rating, but holds an ATP in airplanes. Can he be pilot in command on HAA
+    flights?
+  expected_answer: >-
+    No. After April 24, 2017, an HAA pilot in command must meet 135.243 and
+    hold either a helicopter instrument rating or an ATP certificate with a
+    category and class rating for that aircraft (a helicopter), not limited
+    to VFR. An airplane ATP isn't for that aircraft, and his helicopter
+    certificate has no instrument rating, so he meets neither option.
+  source: ecfr_part135_subpartL
+  location: "135.603"
+  difficulty: hard
+
+- id: REG-003
+  category: regulation
+  question: What does the rotorcraft flight manual have to say about HTAWS?
+  expected_answer: >-
+    It must contain procedures for using the HTAWS and for the proper flight
+    crew response to HTAWS audio and visual warnings.
+  source: ecfr_part135_subpartL
+  location: 135.605(b)
+  difficulty: easy
+
+- id: REG-004
+  category: regulation
+  question: >-
+    What does the flight data monitoring system have to record, and when does
+    it have to be running?
+  expected_answer: >-
+    It must be an approved system capable of recording flight performance data
+    (required after April 23, 2018), and it must run from the application of
+    electrical power before takeoff until power is removed after the flight ends.
+  source: ecfr_part135_subpartL
+  location: "135.607"
+  difficulty: easy
+  notes: >-
+    "Record" is in the section's lead-in; "running" is (b). Not asked: (a) requires
+    power from the bus with maximum reliability without jeopardizing essential or
+    emergency loads. AC 135-14B 5-2(c) lists the minimum parameters (a future
+    guidance question).
+
+- id: REG-005
+  category: regulation
+  question: >-
+    We're going IFR into a hospital heliport that has an instrument approach
+    but no weather reporting, and the helicopter's weather radar is broken.
+    Is there any case where that's allowed?
+  expected_answer: >-
+    Only one. A helicopter operated under this section must have functioning
+    severe weather detection equipment, unless the pilot in command reasonably
+    determines that severe weather won't be encountered at the destination, the
+    alternate destination, or along the route of flight.
+  source: ecfr_part135_subpartL
+  location: 135.611(b)
+  difficulty: hard
+  notes: >-
+    The operator also needs the Administrator's authorization for IFR operations
+    at airports without weather reporting (135.611(a)), and the section applies
+    only to airports with an instrument approach procedure.
+
+- id: REG-006
+  category: regulation
+  question: >-
+    Before a VFR HAA flight, what does the pilot in command have to work out
+    about the route?
+  expected_answer: >-
+    Three things: (1) the minimum safe cruise altitude, by evaluating terrain
+    and obstacles along the planned route; (2) the highest obstacle along the
+    route, identified and documented; and (3) the minimum ceiling and
+    visibility needed for the flight, by applying the weather minimums for
+    the class of airspace.
+  source: ecfr_part135_subpartL
+  location: 135.615(a)
+  difficulty: medium
+  notes: >-
+    Not asked: en route clearance of 300 ft by day and 500 ft at night is
+    135.615(b). The rule's (a)(3) cites "paragraphs (b)(1)-(2)" for the cruise
+    altitudes, but they come from (a)(1)-(2): a cross-reference error in the text.
+
+- id: REG-007
+  category: regulation
+  question: >-
+    For the pre-flight risk analysis, is it enough to check the weather at
+    the departure point?
+  expected_answer: >-
+    No. The risk analysis must cover weather at departure, en route, and at
+    the destination, and the forecast as well as current conditions.
+  source: ecfr_part135_subpartL
+  location: 135.617(a)(3)
+  difficulty: medium
+
+- id: REG-008
+  category: regulation
+  question: >-
+    A flight nurse finished our approved medical personnel training 18 months
+    ago. Does she still need the full briefing before each flight?
+  expected_answer: >-
+    Not necessarily. The briefing on items (a)(2) through (9) (physiology,
+    loading, safety around the helicopter, emergency procedures, pilot
+    communications, day/night differences) may be omitted only if all medical
+    personnel on board completed the certificate holder's FAA-approved training
+    within the preceding 24 calendar months. If anyone on board isn't current,
+    the full briefing is needed. The passenger briefing under 135.117(a) and (b)
+    is required either way.
+  source: ecfr_part135_subpartL
+  location: 135.621(b)
+  difficulty: hard
