@@ -155,3 +155,130 @@ items:
   source: ecfr_part135_subpartL
   location: 135.621(b)
   difficulty: hard
+
+ - id: REG-009
+  category: regulation
+  question: >-
+    We transport a lot of patients to a trauma center about 70 NM from our
+    base. Can we use local flying area minimums near that hospital, and what
+    does a newly hired pilot need before using them?
+  expected_answer: >-
+    Yes, but only by designating a separate local flying area around the trauma
+    center: an area can't extend more than 50 NM in any direction from its
+    designated location, so the base's area can't reach it. Before using an
+    area's minimums, the pilot must pass the certificate holder's examination on
+    that area within the 12 calendar months prior.
+  source: ecfr_part135_subpartL
+  location: "135.609"
+  difficulty: medium
+  notes: >-
+    The 50 NM limit is 135.609(b)(1); the familiarity exam is 135.609(c). Areas
+    are designated in a manner acceptable to the Administrator and must account
+    for easily identifiable obstacles and terrain and the operator's environment
+    and helicopters ((b)(2)-(3)). AC 135-14B 3-5(a)(3): areas need not be
+    contiguous, and cross-country minimums apply between them.
+
+- id: REG-010
+  category: regulation
+  question: >-
+    At night we're flying a PinS copter approach to a hospital helipad. The
+    segment from the missed approach point is marked "Proceed VFR" and the
+    helipad is 2 NM past the MAP. The ceiling is 700 feet and visibility is
+    2 miles. Can we continue VFR to the pad? Would it be different if the
+    segment said "Proceed visually"?
+  expected_answer: >-
+    No. With the landing area more than 1 NM but no more than 3 NM from the
+    MAP, the night minimums for a "Proceed VFR" segment are a 600-foot ceiling
+    and 3 statute miles flight visibility. The ceiling meets that, but 2 miles
+    is below 3, so the flight can't proceed VFR to the pad. A "Proceed visually"
+    segment is different: the flight stays IFR to the heliport and uses the
+    ceiling and visibility published on the approach procedure.
+  source: ecfr_part135_subpartL
+  location: 135.613(a)(2)(ii)
+  difficulty: hard
+  notes: >-
+    The "Proceed visually" part comes from AC 135-14B 3-3(b)(1). At 1 NM or less,
+    1 statute mile and the chart ceiling apply (135.613(a)(1)); past 3 NM, the
+    airspace class minimums apply (135.613(a)(3); 135.609 in Class G).
+
+- id: REG-011
+  category: regulation
+  question: Which HAA operators are required to have an operations control center?
+  expected_answer: >-
+    Certificate holders with 10 or more helicopter air ambulances assigned to
+    their operations specifications, after April 22, 2016.
+  source: ecfr_part135_subpartL
+  location: 135.619(a)
+  difficulty: easy
+
+- id: REG-012
+  category: regulation
+  question: >-
+    We want our operations control specialists on the same 0700-1900 shifts as
+    our pilots. Can we schedule that? And if a flight is still airborne at 1900,
+    can the specialist just go home?
+  expected_answer: >-
+    No to the schedule: a specialist can't be scheduled for more than 10
+    consecutive hours of duty, except when circumstances or emergencies beyond
+    the certificate holder's control require it. And the specialist can't just
+    leave: they must stay on duty until relieved by another qualified specialist
+    or until every flight they're monitoring is complete or out of their
+    jurisdiction. Handing the flight to a qualified relief is fine.
+  source: ecfr_part135_subpartL
+  location: 135.619(g)
+  difficulty: hard
+  notes: >-
+    If staying on pushes the specialist past 10 consecutive hours, they need at
+    least 8 hours of rest before the next duty period; they also need at least
+    24 consecutive hours off in any 7 consecutive days.
+
+- id: REG-013
+  category: regulation
+  question: >-
+    How much training does a new operations control specialist need before
+    working a shift, and how often after that?
+  expected_answer: >-
+    At least 80 hours of initial training in the operator's FAA-approved
+    program, plus a passed FAA-approved knowledge and practical test, before
+    serving. After that, at least 40 hours of recurrent training and a passed
+    test every 12 months.
+  source: ecfr_part135_subpartL
+  location: 135.619(d)
+  difficulty: easy
+  notes: >-
+    Initial training can be reduced to no less than 40 hours for someone with at
+    least 2 years of experience in the last 5 as a military pilot, navigator or
+    meteorologist; an air carrier pilot, flight engineer, dispatcher or
+    meteorologist; or an air traffic controller or flight service specialist.
+
+- id: REG-014
+  category: regulation
+  question: >-
+    We landed at an intermediate stop and dispatch changed our destination.
+    Do we have to redo the VFR flight planning before we take off again?
+  expected_answer: >-
+    Yes. A reroute, destination change or other change to the planned flight
+    made while the helicopter is on the ground at an intermediate stop requires
+    evaluating the new route under 135.615(a): minimum safe cruise altitude,
+    highest obstacle, and the required ceiling and visibility.
+  source: ecfr_part135_subpartL
+  location: 135.615(c)
+  difficulty: medium
+  notes: >-
+    For in-flight deviations, the rule doesn't require new planning; it says
+    they don't relieve the pilot of the weather or terrain and obstacle
+    clearance requirements.
+
+- id: REG-015
+  category: regulation
+  question: Who has to sign the pre-flight risk analysis worksheet, and when?
+  expected_answer: >-
+    The pilot in command, before the first leg of each HAA operation, recording
+    the date and time it was completed.
+  source: ecfr_part135_subpartL
+  location: 135.617(c)
+  difficulty: easy
+  notes: >-
+    With an operations control center, the specialist also acknowledges in
+    writing, with the date and time, that the worksheet was accurately completed
+    (135.619(a)(4)(iv)).
