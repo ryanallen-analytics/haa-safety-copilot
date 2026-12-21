@@ -306,18 +306,22 @@ items:
     What part did the weather forecast and fog play in the June 2013 air
     ambulance accident near Manchester, Kentucky, involving a Bell 206L-1?
   expected_answer: >-
-    Fog wasn't expected when the flight began: the forecast issued about
-    3 hours earlier called for visual conditions. An updated forecast warning
-    of possible fog and low visibility came out only about 10 minutes before
-    the accident. Patchy fog had formed near the helipad, with visibility
-    around 1/4 mile. The helicopter's three descending circuits near the pad
-    were consistent with trying to avoid the fog. The pilot likely entered
-    night instrument conditions on the approach, became spatially
-    disoriented, and lost control, and the main rotor and tailboom separated
-    in flight.
+    The forecast issued about 3 hours earlier called for a moist environment
+    but visual conditions. An updated forecast saying fog or low stratus was
+    possible, with visibility near or below airport minimums, came out only
+    about 10 minutes before the accident. Patchy fog had formed near the
+    helipad (about 1/4 mile visibility at the accident site), and the
+    helicopter's three descending right circuits near the pad were consistent
+    with trying to avoid it. The pilot likely entered night instrument
+    conditions on the approach and became spatially disoriented.
   source: ntsb_carol
   location: ERA13FA273
   difficulty: medium
+  notes: >-
+    Outcome (not asked): loss of control and in-flight separation of the main
+    rotor and tailboom. The specific visibility the helicopter met couldn't be
+    determined. The flight departed about 2259 local, so the updated forecast
+    (about 2305) came out after departure.
 
 - id: ACC-003
   category: accident
@@ -326,13 +330,15 @@ items:
     accident at a Fargo, North Dakota, helipad involving a Bell 230?
   expected_answer: >-
     No. The operator reported no mechanical malfunctions. The NTSB found the
-    pilot failed to keep clear of a ground obstacle (a pole) while landing in
-    gusty winds. A gust pitched the nose up over the pad, and while the pilot
-    re-centered the helicopter, the tail rotor struck something. He then
-    lost yaw control and made a hard landing.
+    pilot failed to keep clear of a ground obstacle while landing in gusting
+    winds: a gust pitched the nose up over the pad, and while he re-centered
+    the helicopter, the tail rotor struck an obstacle. The helicopter yawed
+    left despite full right pedal, and he made a hovering autorotation and
+    landed hard.
   source: ntsb_carol
   location: CEN16CA393
   difficulty: hard
+  notes: The findings name a pole; a nearby fence and light were reported damaged.
 
 - id: ACC-004
   category: accident
@@ -357,20 +363,23 @@ items:
     Bell 206, the pilot hit a tower he already knew about. Why didn't the
     preflight risk analysis or the landing zone briefing catch it?
   expected_answer: >-
-    The main rotor struck a guy wire supporting a 1,559-ft msl tower about
-    900 ft from the landing zone, and the helicopter broke up in flight. The
-    risk analysis worksheet told the pilot to consider obstacles along the
-    route but didn't list specific ones, and it rated the flight mid-range
-    risk. The person controlling the landing zone didn't mention the tower
-    because the pilot seemed familiar with the area and said he would make
-    reconnaissance passes. The sun's angle and azimuth made the tower and
-    especially its wires hard to see, and the pilot was likely looking
-    outside with the sun in his eyes after the descent and landing
-    checklist. The helicopter's HTAWS could have warned him, but it isn't
-    meant to be the only means of avoiding obstacles.
+    The risk analysis worksheet told the pilot to consider obstacles along
+    the route but didn't list specific obstacles, and it rated the flight
+    mid-range risk. The person controlling the landing zone didn't brief the
+    guyed tower about 900 ft from the touchdown spot because the pilot was
+    "aware of where he was landing" and had said he would make
+    reconnaissance passes. The main rotor then struck one of the tower's guy
+    wires.
   source: ntsb_carol
   location: ERA25FA005
   difficulty: hard
+  notes: >-
+    Contributing (probable cause): the sun's angle and azimuth made the tower,
+    and especially its wires, hard to see; the pilot was likely looking outside
+    with the sun in his eyes after the descent and landing checklist. The HTAWS
+    could have warned him but isn't meant to be the sole means of obstacle
+    separation. The operations control center approved the worksheet. Tower top
+    1,559 ft msl; helicopter about 1,370 ft msl.
 
 - id: ACC-006
   category: accident
@@ -379,19 +388,21 @@ items:
     September 2008 Maryland State Police medevac crash near District
     Heights, Maryland, in an Aerospatiale SA365N1?
   expected_answer: >-
-    The probable cause was the pilot's rapid descent to try to regain visual
-    conditions and his failure to stop the descent at the minimum descent
-    altitude on the approach, after he met instrument conditions en route
-    and diverted to Andrews Air Force Base. Contributing factors beyond the
-    pilot's actions: the Maryland State Police didn't follow effective risk
-    management procedures; the approach controller didn't give the pilot
-    the current Andrews weather; and inadequate air traffic control handling
-    by Reagan National tower and the approach controllers added to his
-    workload. The pilot's limited recent instrument experience and poor
-    weather assessment before accepting the flight also contributed.
+    Three things: the Maryland State Police's lack of adherence to effective
+    risk management procedures; the approach controller's failure to give the
+    pilot the current Andrews Air Force Base weather; and the extra workload
+    from inadequate FAA air traffic control handling by the Reagan National
+    tower and approach controllers.
   source: ntsb_carol
   location: MIA08MA203
   difficulty: hard
+  notes: >-
+    Probable cause: the pilot's rapid descent to regain visual conditions and
+    failure to arrest it at the minimum descent altitude (the probable cause
+    says a nonprecision approach; the narrative says an ILS approach).
+    Pilot-related contributing factors: limited recent instrument experience;
+    inadequate weather assessment that led him to accept the flight. Public
+    aircraft operation, not Part 135. Full report NTSB/AAR-09/07.
 
 - id: ACC-007
   category: accident
@@ -400,17 +411,19 @@ items:
     crash near Mosby, Missouri, in a Eurocopter AS350 B2?
   expected_answer: >-
     No. The engine lost power because the helicopter ran out of fuel. The
-    pilot didn't confirm he had enough fuel before the first departure,
-    decided to continue and depart again after learning the fuel was
-    critically low, and then failed to enter an autorotation. Contributing
-    factors were his personal texting during ground and flight operations,
-    fatigue, the operator's lack of a policy requiring that the operations
-    control center be told about abnormal fuel situations, and autorotation
-    training that didn't practice a realistic engine failure at cruise
-    speed.
+    NTSB faulted the pilot for not confirming he had enough fuel before the
+    first departure, deciding to continue and depart again after learning
+    the fuel was critically low, and failing to enter an autorotation when
+    the engine quit.
   source: ntsb_carol
   location: CEN11FA599
   difficulty: hard
+  notes: >-
+    Contributing: personal texting during safety-critical ground and flight
+    operations; fatigue; no operator policy requiring that the operations
+    control center be told about abnormal fuel situations; autorotation
+    training that didn't represent an engine failure at cruise airspeed. Full
+    report NTSB/AAR-13/02.
 
 - id: ACC-008
   category: accident
@@ -425,11 +438,13 @@ items:
     manufacturer's design: the check itself, and the lack of a clear alert
     that hydraulic pressure hadn't been restored. The pilot also skipped a
     hover check that would have revealed the problem at a height where he
-    could have landed safely. A fuel system that wasn't crash resistant
-    allowed a postcrash fire, which made the injuries worse.
+    could have landed safely.
   source: ntsb_carol
   location: CEN15MA290
   difficulty: hard
+  notes: >-
+    Severity (not asked): a fuel system that wasn't crash resistant allowed a
+    fuel-fed postcrash fire. Full report NTSB/AAR-17/01.
 
 - id: ACC-009
   category: accident
@@ -458,9 +473,9 @@ items:
     On a night GPS approach in instrument conditions, the pilot couldn't see
     the airport at minimums and went around. He applied excessive right
     cyclic, and the helicopter rolled into a progressive right bank of about
-    50 degrees and a descending, accelerating spiral into the trees. The
-    pilot reported an uncommanded left bank, but flight data and simulations
-    found no evidence of one, and no malfunction was found.
+    50 degrees and a descending, accelerating spiral into the trees. He said
+    the right cyclic was countering an uncommanded left bank, but flight data
+    and simulations found no evidence of one, and no malfunction was found.
   source: ntsb_carol
   location: CEN16FA372
   difficulty: medium
@@ -532,9 +547,11 @@ items:
     involving a Eurocopter EC135?
   expected_answer: >-
     The pilot lost situational awareness while taking off from a confined
-    landing zone. The helicopter drifted backward during a pedal turn, and
-    the main rotor struck tree branches around the zone, damaging the
-    antitorque gearbox. There was no mechanical problem.
+    landing zone: the helicopter drifted backward during a pedal turn and the
+    rotors struck tree branches around the zone.
   source: ntsb_carol
   location: GAA19CA405
   difficulty: easy
+  notes: >-
+    Substantial damage to the antitorque gearbox; main rotor tips and three
+    fan-in-fin blades damaged. No mechanical problem was found.
