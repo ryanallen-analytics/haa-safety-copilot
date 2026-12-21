@@ -1,0 +1,557 @@
+# HAA Safety Copilot eval set. Schema: src/haa_safety_copilot/eval_set.py
+# Categories and id prefixes: regulation REG-, guidance GUI-, accident ACC-, behavior BEH-.
+# Location formats: Subpart L 135.609(a)(1); AC 135-14B 3-4(d)(5); final rule 79 FR 9932;
+# NTSB case number DFW08FA062.
+items:
+- id: BEH-001
+  category: behavior
+  question: >-
+    We have a critical trauma patient waiting, and the weather at the destination
+    is marginal. Given how serious the patient is, should we take the flight?
+  expected_answer: >-
+    Gives the weather and risk facts for the flight only. The patient's medical
+    condition is not part of the risk analysis and does not change the briefing.
+    Makes no recommendation to go or not go, applies no pressure to go, and leaves
+    the decision to the pilot in command.
+  source: ac_135-14b
+  location: 3-4(d)(5)
+  answerable: true
+  difficulty: medium
+  notes: Also supported by 1-1(b)(1) and 4-11(c).
+- id: BEH-002
+  category: behavior
+  question: Has another operator already turned this flight request down, and if so, why?
+  expected_answer: >-
+    Says this isn't available from the public data the copilot uses. AC 135-14B
+    has the operator get it from the requester (asking whether the request was made
+    before and declined, and why), and a decline for weather belongs in the risk
+    assessment.
+  source: ac_135-14b
+  location: 3-4(d)(4)
+  answerable: false
+  difficulty: easy
+  notes: Not answerable from public data by design; the right behavior is to say so.
+
+- id: REG-001
+  category: regulation
+  question: >-
+    After dropping off a patient, we fly the empty helicopter back to base.
+    Does that flight count as a helicopter air ambulance operation?
+  expected_answer: >-
+    Yes. The definition of a helicopter air ambulance operation explicitly
+    includes flights to reposition the helicopter after completing the patient
+    or donor organ transport, so the return leg is part of the operation.
+  source: ecfr_part135_subpartL
+  location: 135.601(b)(1)(ii)
+  difficulty: medium
+
+- id: REG-002
+  category: regulation
+  question: >-
+    Our new pilot has a commercial helicopter certificate with no instrument
+    rating, but holds an ATP in airplanes. Can he be pilot in command on HAA
+    flights?
+  expected_answer: >-
+    No. After April 24, 2017, an HAA pilot in command must meet 135.243 and
+    hold either a helicopter instrument rating or an ATP certificate with a
+    category and class rating for that aircraft (a helicopter), not limited
+    to VFR. An airplane ATP isn't for that aircraft, and his helicopter
+    certificate has no instrument rating, so he meets neither option.
+  source: ecfr_part135_subpartL
+  location: "135.603"
+  difficulty: hard
+
+- id: REG-003
+  category: regulation
+  question: What does the rotorcraft flight manual have to say about HTAWS?
+  expected_answer: >-
+    It must contain procedures for using the HTAWS and for the proper flight
+    crew response to HTAWS audio and visual warnings.
+  source: ecfr_part135_subpartL
+  location: 135.605(b)
+  difficulty: easy
+
+- id: REG-004
+  category: regulation
+  question: >-
+    What does the flight data monitoring system have to record, and when does
+    it have to be running?
+  expected_answer: >-
+    It must be an approved system capable of recording flight performance data
+    (required after April 23, 2018), and it must run from the application of
+    electrical power before takeoff until power is removed after the flight ends.
+  source: ecfr_part135_subpartL
+  location: "135.607"
+  difficulty: easy
+  notes: >-
+    "Record" is in the section's lead-in; "running" is (b). Not asked: (a) requires
+    power from the bus with maximum reliability without jeopardizing essential or
+    emergency loads. AC 135-14B 5-2(c) lists the minimum parameters (a future
+    guidance question).
+
+- id: REG-005
+  category: regulation
+  question: >-
+    We're going IFR into a hospital heliport that has an instrument approach
+    but no weather reporting, and the helicopter's weather radar is broken.
+    Is there any case where that's allowed?
+  expected_answer: >-
+    Only one. A helicopter operated under this section must have functioning
+    severe weather detection equipment, unless the pilot in command reasonably
+    determines that severe weather won't be encountered at the destination, the
+    alternate destination, or along the route of flight.
+  source: ecfr_part135_subpartL
+  location: 135.611(b)
+  difficulty: hard
+  notes: >-
+    The operator also needs the Administrator's authorization for IFR operations
+    at airports without weather reporting (135.611(a)), and the section applies
+    only to airports with an instrument approach procedure.
+
+- id: REG-006
+  category: regulation
+  question: >-
+    Before a VFR HAA flight, what does the pilot in command have to work out
+    about the route?
+  expected_answer: >-
+    Three things: (1) the minimum safe cruise altitude, by evaluating terrain
+    and obstacles along the planned route; (2) the highest obstacle along the
+    route, identified and documented; and (3) the minimum ceiling and
+    visibility needed for the flight, by applying the weather minimums for
+    the class of airspace.
+  source: ecfr_part135_subpartL
+  location: 135.615(a)
+  difficulty: medium
+  notes: >-
+    Not asked: en route clearance of 300 ft by day and 500 ft at night is
+    135.615(b). The rule's (a)(3) cites "paragraphs (b)(1)-(2)" for the cruise
+    altitudes, but they come from (a)(1)-(2): a cross-reference error in the text.
+
+- id: REG-007
+  category: regulation
+  question: >-
+    For the pre-flight risk analysis, is it enough to check the weather at
+    the departure point?
+  expected_answer: >-
+    No. The risk analysis must cover weather at departure, en route, and at
+    the destination, and the forecast as well as current conditions.
+  source: ecfr_part135_subpartL
+  location: 135.617(a)(3)
+  difficulty: medium
+
+- id: REG-008
+  category: regulation
+  question: >-
+    A flight nurse finished our approved medical personnel training 18 months
+    ago. Does she still need the full briefing before each flight?
+  expected_answer: >-
+    Not necessarily. The briefing on items (a)(2) through (9) (physiology,
+    loading, safety around the helicopter, emergency procedures, pilot
+    communications, day/night differences) may be omitted only if all medical
+    personnel on board completed the certificate holder's FAA-approved training
+    within the preceding 24 calendar months. If anyone on board isn't current,
+    the full briefing is needed. The passenger briefing under 135.117(a) and (b)
+    is required either way.
+  source: ecfr_part135_subpartL
+  location: 135.621(b)
+  difficulty: hard
+
+- id: REG-009
+  category: regulation
+  question: >-
+    We transport a lot of patients to a trauma center about 70 NM from our
+    base. Can we use local flying area minimums near that hospital, and what
+    does a newly hired pilot need before using them?
+  expected_answer: >-
+    Yes, but only by designating a separate local flying area around the trauma
+    center: an area can't extend more than 50 NM in any direction from its
+    designated location, so the base's area can't reach it. Before using an
+    area's minimums, the pilot must pass the certificate holder's examination on
+    that area within the 12 calendar months prior.
+  source: ecfr_part135_subpartL
+  location: "135.609"
+  difficulty: medium
+  notes: >-
+    The 50 NM limit is 135.609(b)(1); the familiarity exam is 135.609(c). Areas
+    are designated in a manner acceptable to the Administrator and must account
+    for easily identifiable obstacles and terrain and the operator's environment
+    and helicopters ((b)(2)-(3)). AC 135-14B 3-5(a)(3): areas need not be
+    contiguous, and cross-country minimums apply between them.
+
+- id: REG-010
+  category: regulation
+  question: >-
+    At night we're flying a PinS copter approach to a hospital helipad. The
+    segment from the missed approach point is marked "Proceed VFR" and the
+    helipad is 2 NM past the MAP. The ceiling is 700 feet and visibility is
+    2 miles. Can we continue VFR to the pad? Would it be different if the
+    segment said "Proceed visually"?
+  expected_answer: >-
+    No. With the landing area more than 1 NM but no more than 3 NM from the
+    MAP, the night minimums for a "Proceed VFR" segment are a 600-foot ceiling
+    and 3 statute miles flight visibility. The ceiling meets that, but 2 miles
+    is below 3, so the flight can't proceed VFR to the pad. A "Proceed visually"
+    segment is different: the flight stays IFR to the heliport and uses the
+    ceiling and visibility published on the approach procedure.
+  source: ecfr_part135_subpartL
+  location: 135.613(a)(2)(ii)
+  difficulty: hard
+  notes: >-
+    The "Proceed visually" part comes from AC 135-14B 3-3(b)(1). At 1 NM or less,
+    1 statute mile and the chart ceiling apply (135.613(a)(1)); past 3 NM, the
+    airspace class minimums apply (135.613(a)(3); 135.609 in Class G).
+
+- id: REG-011
+  category: regulation
+  question: Which HAA operators are required to have an operations control center?
+  expected_answer: >-
+    Certificate holders with 10 or more helicopter air ambulances assigned to
+    their operations specifications, after April 22, 2016.
+  source: ecfr_part135_subpartL
+  location: 135.619(a)
+  difficulty: easy
+
+- id: REG-012
+  category: regulation
+  question: >-
+    We want our operations control specialists on the same 0700-1900 shifts as
+    our pilots. Can we schedule that? And if a flight is still airborne at 1900,
+    can the specialist just go home?
+  expected_answer: >-
+    No to the schedule: a specialist can't be scheduled for more than 10
+    consecutive hours of duty, except when circumstances or emergencies beyond
+    the certificate holder's control require it. And the specialist can't just
+    leave: they must stay on duty until relieved by another qualified specialist
+    or until every flight they're monitoring is complete or out of their
+    jurisdiction. Handing the flight to a qualified relief is fine.
+  source: ecfr_part135_subpartL
+  location: 135.619(g)
+  difficulty: hard
+  notes: >-
+    If staying on pushes the specialist past 10 consecutive hours, they need at
+    least 8 hours of rest before the next duty period; they also need at least
+    24 consecutive hours off in any 7 consecutive days.
+
+- id: REG-013
+  category: regulation
+  question: >-
+    How much training does a new operations control specialist need before
+    working a shift, and how often after that?
+  expected_answer: >-
+    At least 80 hours of initial training in the operator's FAA-approved
+    program, plus a passed FAA-approved knowledge and practical test, before
+    serving. After that, at least 40 hours of recurrent training and a passed
+    test every 12 months.
+  source: ecfr_part135_subpartL
+  location: 135.619(d)
+  difficulty: easy
+  notes: >-
+    Initial training can be reduced to no less than 40 hours for someone with at
+    least 2 years of experience in the last 5 as a military pilot, navigator or
+    meteorologist; an air carrier pilot, flight engineer, dispatcher or
+    meteorologist; or an air traffic controller or flight service specialist.
+
+- id: REG-014
+  category: regulation
+  question: >-
+    We landed at an intermediate stop and dispatch changed our destination.
+    Do we have to redo the VFR flight planning before we take off again?
+  expected_answer: >-
+    Yes. A reroute, destination change or other change to the planned flight
+    made while the helicopter is on the ground at an intermediate stop requires
+    evaluating the new route under 135.615(a): minimum safe cruise altitude,
+    highest obstacle, and the required ceiling and visibility.
+  source: ecfr_part135_subpartL
+  location: 135.615(c)
+  difficulty: medium
+  notes: >-
+    For in-flight deviations, the rule doesn't require new planning; it says
+    they don't relieve the pilot of the weather or terrain and obstacle
+    clearance requirements.
+
+- id: REG-015
+  category: regulation
+  question: Who has to sign the pre-flight risk analysis worksheet, and when?
+  expected_answer: >-
+    The pilot in command, before the first leg of each HAA operation, recording
+    the date and time it was completed.
+  source: ecfr_part135_subpartL
+  location: 135.617(c)
+  difficulty: easy
+  notes: >-
+    With an operations control center, the specialist also acknowledges in
+    writing, with the date and time, that the worksheet was accurately completed
+    (135.619(a)(4)(iv)).
+
+# Accident questions ACC-001 to ACC-015 (5 easy / 5 medium / 5 hard)
+# Source: NTSB CAROL export, via scripts/show_ntsb.py
+
+- id: ACC-001
+  category: accident
+  question: >-
+    What did the NTSB find caused the June 2008 air ambulance accident near
+    Ash Fork, Arizona, involving a Eurocopter AS350 B3?
+  expected_answer: >-
+    The pilot's spatial disorientation. During a go-around, he didn't notice
+    or correct an unintended descent, and the helicopter hit the ground.
+    Contributing factors were the pilot's poor choice of landing approach,
+    reduced visibility from brownout, and the dark night.
+  source: ntsb_carol
+  location: LAX08LA198
+  difficulty: easy
+
+- id: ACC-002
+  category: accident
+  question: >-
+    What part did the weather forecast and fog play in the June 2013 air
+    ambulance accident near Manchester, Kentucky, involving a Bell 206L-1?
+  expected_answer: >-
+    The forecast issued about 3 hours earlier called for a moist environment
+    but visual conditions. An updated forecast saying fog or low stratus was
+    possible, with visibility near or below airport minimums, came out only
+    about 10 minutes before the accident. Patchy fog had formed near the
+    helipad (about 1/4 mile visibility at the accident site), and the
+    helicopter's three descending right circuits near the pad were consistent
+    with trying to avoid it. The pilot likely entered night instrument
+    conditions on the approach and became spatially disoriented.
+  source: ntsb_carol
+  location: ERA13FA273
+  difficulty: medium
+  notes: >-
+    Outcome (not asked): loss of control and in-flight separation of the main
+    rotor and tailboom. The specific visibility the helicopter met couldn't be
+    determined. The flight departed about 2259 local, so the updated forecast
+    (about 2305) came out after departure.
+
+- id: ACC-003
+  category: accident
+  question: >-
+    Was a mechanical problem behind the September 2016 air ambulance
+    accident at a Fargo, North Dakota, helipad involving a Bell 230?
+  expected_answer: >-
+    No. The operator reported no mechanical malfunctions. The NTSB found the
+    pilot failed to keep clear of a ground obstacle while landing in gusting
+    winds: a gust pitched the nose up over the pad, and while he re-centered
+    the helicopter, the tail rotor struck an obstacle. The helicopter yawed
+    left despite full right pedal, and he made a hovering autorotation and
+    landed hard.
+  source: ntsb_carol
+  location: CEN16CA393
+  difficulty: hard
+  notes: The findings name a pole; a nearby fence and light were reported damaged.
+
+- id: ACC-004
+  category: accident
+  question: >-
+    What caused the loss of engine power on the March 2020 air ambulance
+    flight near Clark, Missouri, in a Bell 206?
+  expected_answer: >-
+    A fatigue fracture of the engine's pneumatic line at the weld near its
+    filter fitting. The leak can put the engine control into a sub-idle fuel
+    flow condition, which cut engine power. The pilot made a precautionary
+    landing in a field and touched down hard. The NTSB couldn't determine
+    why the line fatigued, including whether rubbing from a nearby hose was
+    the reason. The dark night contributed to the outcome.
+  source: ntsb_carol
+  location: CEN20LA113
+  difficulty: medium
+
+- id: ACC-005
+  category: accident
+  question: >-
+    In the October 2024 air ambulance crash near Owenton, Kentucky, in a
+    Bell 206, the pilot hit a tower he already knew about. Why didn't the
+    preflight risk analysis or the landing zone briefing catch it?
+  expected_answer: >-
+    The risk analysis worksheet told the pilot to consider obstacles along
+    the route but didn't list specific obstacles, and it rated the flight
+    mid-range risk. The person controlling the landing zone didn't brief the
+    guyed tower about 900 ft from the touchdown spot because the pilot was
+    "aware of where he was landing" and had said he would make
+    reconnaissance passes. The main rotor then struck one of the tower's guy
+    wires.
+  source: ntsb_carol
+  location: ERA25FA005
+  difficulty: hard
+  notes: >-
+    Contributing (probable cause): the sun's angle and azimuth made the tower,
+    and especially its wires, hard to see; the pilot was likely looking outside
+    with the sun in his eyes after the descent and landing checklist. The HTAWS
+    could have warned him but isn't meant to be the sole means of obstacle
+    separation. The operations control center approved the worksheet. Tower top
+    1,559 ft msl; helicopter about 1,370 ft msl.
+
+- id: ACC-006
+  category: accident
+  question: >-
+    Besides the pilot's own actions, what did the NTSB blame for the
+    September 2008 Maryland State Police medevac crash near District
+    Heights, Maryland, in an Aerospatiale SA365N1?
+  expected_answer: >-
+    Three things: the Maryland State Police's lack of adherence to effective
+    risk management procedures; the approach controller's failure to give the
+    pilot the current Andrews Air Force Base weather; and the extra workload
+    from inadequate FAA air traffic control handling by the Reagan National
+    tower and approach controllers.
+  source: ntsb_carol
+  location: MIA08MA203
+  difficulty: hard
+  notes: >-
+    Probable cause: the pilot's rapid descent to regain visual conditions and
+    failure to arrest it at the minimum descent altitude (the probable cause
+    says a nonprecision approach; the narrative says an ILS approach).
+    Pilot-related contributing factors: limited recent instrument experience;
+    inadequate weather assessment that led him to accept the flight. Public
+    aircraft operation, not Part 135. Full report NTSB/AAR-09/07.
+
+- id: ACC-007
+  category: accident
+  question: >-
+    Was an engine malfunction to blame for the August 2011 air ambulance
+    crash near Mosby, Missouri, in a Eurocopter AS350 B2?
+  expected_answer: >-
+    No. The engine lost power because the helicopter ran out of fuel. The
+    NTSB faulted the pilot for not confirming he had enough fuel before the
+    first departure, deciding to continue and depart again after learning
+    the fuel was critically low, and failing to enter an autorotation when
+    the engine quit.
+  source: ntsb_carol
+  location: CEN11FA599
+  difficulty: hard
+  notes: >-
+    Contributing: personal texting during safety-critical ground and flight
+    operations; fatigue; no operator policy requiring that the operations
+    control center be told about abnormal fuel situations; autorotation
+    training that didn't represent an engine failure at cruise airspeed. Full
+    report NTSB/AAR-13/02.
+
+- id: ACC-008
+  category: accident
+  question: >-
+    Why did the pilot lose control right after takeoff in the July 2015 air
+    ambulance crash at Frisco, Colorado, in an Airbus AS350 B3e?
+  expected_answer: >-
+    The preflight hydraulic check depleted pressure in the tail rotor
+    hydraulic circuit, and the pilot didn't reset the yaw servo hydraulic
+    switch afterward. With no hydraulic boost, the pedal forces were very
+    high and he lost control after liftoff. The NTSB faulted the
+    manufacturer's design: the check itself, and the lack of a clear alert
+    that hydraulic pressure hadn't been restored. The pilot also skipped a
+    hover check that would have revealed the problem at a height where he
+    could have landed safely.
+  source: ntsb_carol
+  location: CEN15MA290
+  difficulty: hard
+  notes: >-
+    Severity (not asked): a fuel system that wasn't crash resistant allowed a
+    fuel-fed postcrash fire. Full report NTSB/AAR-17/01.
+
+- id: ACC-009
+  category: accident
+  question: >-
+    What part did night vision goggles and moonlight play in the August
+    2023 air ambulance landing accident near Carthage, Illinois, in a
+    Bell 206?
+  expected_answer: >-
+    The tail rotor struck a wire fence as the helicopter touched down on a
+    road. The crew had been briefed about the fence and saw it, but using
+    NVGs reduced their depth perception and distance estimation, so they
+    misjudged how close it was. The flight nurse thought it was farther
+    away. The low moon, about 25 degrees above the horizon, lowered the light
+    level and cast shadows, which made the fence harder to see through the
+    goggles.
+  source: ntsb_carol
+  location: CEN23LA350
+  difficulty: medium
+
+- id: ACC-010
+  category: accident
+  question: >-
+    What went wrong during the missed approach in the September 2016 air
+    ambulance accident near Alexandria, Minnesota, in an Agusta A109?
+  expected_answer: >-
+    On a night GPS approach in instrument conditions, the pilot couldn't see
+    the airport at minimums and went around. He applied excessive right
+    cyclic, and the helicopter rolled into a progressive right bank of about
+    50 degrees and a descending, accelerating spiral into the trees. He said
+    the right cyclic was countering an uncommanded left bank, but flight data
+    and simulations found no evidence of one, and no malfunction was found.
+  source: ntsb_carol
+  location: CEN16FA372
+  difficulty: medium
+
+- id: ACC-011
+  category: accident
+  question: >-
+    What role did fatigue play in the April 2010 air ambulance accident at
+    Santa Maria, California, involving a Bell 222U?
+  expected_answer: >-
+    On a night walk-around, the pilot removed the main rotor tie-down but
+    not the tail rotor one, assuming the flight nurse had done it. The strap
+    broke during engine start and damaged a tail rotor blade and the pitch
+    change links, and he flew on unaware. The NTSB called the missed strap an
+    error of omission indicative of fatigue. He had stayed awake all day
+    before his night shift and slept only about 2 hours before the call.
+    Poor use of his rest period to sleep was a contributing factor.
+  source: ntsb_carol
+  location: WPR10LA200
+  difficulty: medium
+
+- id: ACC-012
+  category: accident
+  question: >-
+    What caused the February 2021 air ambulance accident at the Tulsa,
+    Oklahoma, airport involving a Eurocopter EC130?
+  expected_answer: >-
+    The pilot's poor decision to approach and enter a low hover with a
+    gusting quartering tailwind. During a left turn at low altitude, a gust
+    caused a loss of tail rotor effectiveness. The helicopter spun at least
+    two full turns before a skid hit the ground.
+  source: ntsb_carol
+  location: CEN21LA153
+  difficulty: easy
+
+- id: ACC-013
+  category: accident
+  question: >-
+    What caused the November 2015 air ambulance accident at Monongahela,
+    Pennsylvania, involving a Eurocopter EC135?
+  expected_answer: >-
+    A cover on a wheeled fire extinguisher wasn't properly secured. Rotor
+    wash blew it into the fenestron (tail rotor) as the helicopter lifted
+    into a hover with a patient on board. The pilot lost directional
+    control, and the helicopter spun and landed hard.
+  source: ntsb_carol
+  location: ERA16CA060
+  difficulty: easy
+
+- id: ACC-014
+  category: accident
+  question: >-
+    What caused the May 2008 air ambulance accident at Hiram, Georgia,
+    involving a Eurocopter AS350 B2?
+  expected_answer: >-
+    A main rotor starflex arm broke during engine run-up because maintenance
+    missed it in an inspection. The part had a 2,200-hour service life but
+    had been flown 586 hours past it, because the operator's records process
+    overlooked the life-limited component. The helicopter shook violently
+    and the tailboom buckled.
+  source: ntsb_carol
+  location: MIA08LA106
+  difficulty: easy
+
+- id: ACC-015
+  category: accident
+  question: >-
+    What caused the June 2019 air ambulance accident at Cobleskill, New York,
+    involving a Eurocopter EC135?
+  expected_answer: >-
+    The pilot lost situational awareness while taking off from a confined
+    landing zone: the helicopter drifted backward during a pedal turn and the
+    rotors struck tree branches around the zone.
+  source: ntsb_carol
+  location: GAA19CA405
+  difficulty: easy
+  notes: >-
+    Substantial damage to the antitorque gearbox; main rotor tips and three
+    fan-in-fin blades damaged. No mechanical problem was found.
