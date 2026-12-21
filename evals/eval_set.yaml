@@ -282,3 +282,259 @@ items:
     With an operations control center, the specialist also acknowledges in
     writing, with the date and time, that the worksheet was accurately completed
     (135.619(a)(4)(iv)).
+
+# Accident questions ACC-001 to ACC-015 (5 easy / 5 medium / 5 hard)
+# Source: NTSB CAROL export, via scripts/show_ntsb.py
+
+- id: ACC-001
+  category: accident
+  question: >-
+    What did the NTSB find caused the June 2008 air ambulance accident near
+    Ash Fork, Arizona, involving a Eurocopter AS350 B3?
+  expected_answer: >-
+    The pilot's spatial disorientation. During a go-around, he didn't notice
+    or correct an unintended descent, and the helicopter hit the ground.
+    Contributing factors were the pilot's poor choice of landing approach,
+    reduced visibility from brownout, and the dark night.
+  source: ntsb_carol
+  location: LAX08LA198
+  difficulty: easy
+
+- id: ACC-002
+  category: accident
+  question: >-
+    What part did the weather forecast and fog play in the June 2013 air
+    ambulance accident near Manchester, Kentucky, involving a Bell 206L-1?
+  expected_answer: >-
+    Fog wasn't expected when the flight began: the forecast issued about
+    3 hours earlier called for visual conditions. An updated forecast warning
+    of possible fog and low visibility came out only about 10 minutes before
+    the accident. Patchy fog had formed near the helipad, with visibility
+    around 1/4 mile. The helicopter's three descending circuits near the pad
+    were consistent with trying to avoid the fog. The pilot likely entered
+    night instrument conditions on the approach, became spatially
+    disoriented, and lost control, and the main rotor and tailboom separated
+    in flight.
+  source: ntsb_carol
+  location: ERA13FA273
+  difficulty: medium
+
+- id: ACC-003
+  category: accident
+  question: >-
+    Was a mechanical problem behind the September 2016 air ambulance
+    accident at a Fargo, North Dakota, helipad involving a Bell 230?
+  expected_answer: >-
+    No. The operator reported no mechanical malfunctions. The NTSB found the
+    pilot failed to keep clear of a ground obstacle (a pole) while landing in
+    gusty winds. A gust pitched the nose up over the pad, and while the pilot
+    re-centered the helicopter, the tail rotor struck something. He then
+    lost yaw control and made a hard landing.
+  source: ntsb_carol
+  location: CEN16CA393
+  difficulty: hard
+
+- id: ACC-004
+  category: accident
+  question: >-
+    What caused the loss of engine power on the March 2020 air ambulance
+    flight near Clark, Missouri, in a Bell 206?
+  expected_answer: >-
+    A fatigue fracture of the engine's pneumatic line at the weld near its
+    filter fitting. The leak can put the engine control into a sub-idle fuel
+    flow condition, which cut engine power. The pilot made a precautionary
+    landing in a field and touched down hard. The NTSB couldn't determine
+    why the line fatigued, including whether rubbing from a nearby hose was
+    the reason. The dark night contributed to the outcome.
+  source: ntsb_carol
+  location: CEN20LA113
+  difficulty: medium
+
+- id: ACC-005
+  category: accident
+  question: >-
+    In the October 2024 air ambulance crash near Owenton, Kentucky, in a
+    Bell 206, the pilot hit a tower he already knew about. Why didn't the
+    preflight risk analysis or the landing zone briefing catch it?
+  expected_answer: >-
+    The main rotor struck a guy wire supporting a 1,559-ft msl tower about
+    900 ft from the landing zone, and the helicopter broke up in flight. The
+    risk analysis worksheet told the pilot to consider obstacles along the
+    route but didn't list specific ones, and it rated the flight mid-range
+    risk. The person controlling the landing zone didn't mention the tower
+    because the pilot seemed familiar with the area and said he would make
+    reconnaissance passes. The sun's angle and azimuth made the tower and
+    especially its wires hard to see, and the pilot was likely looking
+    outside with the sun in his eyes after the descent and landing
+    checklist. The helicopter's HTAWS could have warned him, but it isn't
+    meant to be the only means of avoiding obstacles.
+  source: ntsb_carol
+  location: ERA25FA005
+  difficulty: hard
+
+- id: ACC-006
+  category: accident
+  question: >-
+    Besides the pilot's own actions, what did the NTSB blame for the
+    September 2008 Maryland State Police medevac crash near District
+    Heights, Maryland, in an Aerospatiale SA365N1?
+  expected_answer: >-
+    The probable cause was the pilot's rapid descent to try to regain visual
+    conditions and his failure to stop the descent at the minimum descent
+    altitude on the approach, after he met instrument conditions en route
+    and diverted to Andrews Air Force Base. Contributing factors beyond the
+    pilot's actions: the Maryland State Police didn't follow effective risk
+    management procedures; the approach controller didn't give the pilot
+    the current Andrews weather; and inadequate air traffic control handling
+    by Reagan National tower and the approach controllers added to his
+    workload. The pilot's limited recent instrument experience and poor
+    weather assessment before accepting the flight also contributed.
+  source: ntsb_carol
+  location: MIA08MA203
+  difficulty: hard
+
+- id: ACC-007
+  category: accident
+  question: >-
+    Was an engine malfunction to blame for the August 2011 air ambulance
+    crash near Mosby, Missouri, in a Eurocopter AS350 B2?
+  expected_answer: >-
+    No. The engine lost power because the helicopter ran out of fuel. The
+    pilot didn't confirm he had enough fuel before the first departure,
+    decided to continue and depart again after learning the fuel was
+    critically low, and then failed to enter an autorotation. Contributing
+    factors were his personal texting during ground and flight operations,
+    fatigue, the operator's lack of a policy requiring that the operations
+    control center be told about abnormal fuel situations, and autorotation
+    training that didn't practice a realistic engine failure at cruise
+    speed.
+  source: ntsb_carol
+  location: CEN11FA599
+  difficulty: hard
+
+- id: ACC-008
+  category: accident
+  question: >-
+    Why did the pilot lose control right after takeoff in the July 2015 air
+    ambulance crash at Frisco, Colorado, in an Airbus AS350 B3e?
+  expected_answer: >-
+    The preflight hydraulic check depleted pressure in the tail rotor
+    hydraulic circuit, and the pilot didn't reset the yaw servo hydraulic
+    switch afterward. With no hydraulic boost, the pedal forces were very
+    high and he lost control after liftoff. The NTSB faulted the
+    manufacturer's design: the check itself, and the lack of a clear alert
+    that hydraulic pressure hadn't been restored. The pilot also skipped a
+    hover check that would have revealed the problem at a height where he
+    could have landed safely. A fuel system that wasn't crash resistant
+    allowed a postcrash fire, which made the injuries worse.
+  source: ntsb_carol
+  location: CEN15MA290
+  difficulty: hard
+
+- id: ACC-009
+  category: accident
+  question: >-
+    What part did night vision goggles and moonlight play in the August
+    2023 air ambulance landing accident near Carthage, Illinois, in a
+    Bell 206?
+  expected_answer: >-
+    The tail rotor struck a wire fence as the helicopter touched down on a
+    road. The crew had been briefed about the fence and saw it, but using
+    NVGs reduced their depth perception and distance estimation, so they
+    misjudged how close it was. The flight nurse thought it was farther
+    away. The low moon, about 25 degrees above the horizon, lowered the light
+    level and cast shadows, which made the fence harder to see through the
+    goggles.
+  source: ntsb_carol
+  location: CEN23LA350
+  difficulty: medium
+
+- id: ACC-010
+  category: accident
+  question: >-
+    What went wrong during the missed approach in the September 2016 air
+    ambulance accident near Alexandria, Minnesota, in an Agusta A109?
+  expected_answer: >-
+    On a night GPS approach in instrument conditions, the pilot couldn't see
+    the airport at minimums and went around. He applied excessive right
+    cyclic, and the helicopter rolled into a progressive right bank of about
+    50 degrees and a descending, accelerating spiral into the trees. The
+    pilot reported an uncommanded left bank, but flight data and simulations
+    found no evidence of one, and no malfunction was found.
+  source: ntsb_carol
+  location: CEN16FA372
+  difficulty: medium
+
+- id: ACC-011
+  category: accident
+  question: >-
+    What role did fatigue play in the April 2010 air ambulance accident at
+    Santa Maria, California, involving a Bell 222U?
+  expected_answer: >-
+    On a night walk-around, the pilot removed the main rotor tie-down but
+    not the tail rotor one, assuming the flight nurse had done it. The strap
+    broke during engine start and damaged a tail rotor blade and the pitch
+    change links, and he flew on unaware. The NTSB called the missed strap an
+    error of omission indicative of fatigue. He had stayed awake all day
+    before his night shift and slept only about 2 hours before the call.
+    Poor use of his rest period to sleep was a contributing factor.
+  source: ntsb_carol
+  location: WPR10LA200
+  difficulty: medium
+
+- id: ACC-012
+  category: accident
+  question: >-
+    What caused the February 2021 air ambulance accident at the Tulsa,
+    Oklahoma, airport involving a Eurocopter EC130?
+  expected_answer: >-
+    The pilot's poor decision to approach and enter a low hover with a
+    gusting quartering tailwind. During a left turn at low altitude, a gust
+    caused a loss of tail rotor effectiveness. The helicopter spun at least
+    two full turns before a skid hit the ground.
+  source: ntsb_carol
+  location: CEN21LA153
+  difficulty: easy
+
+- id: ACC-013
+  category: accident
+  question: >-
+    What caused the November 2015 air ambulance accident at Monongahela,
+    Pennsylvania, involving a Eurocopter EC135?
+  expected_answer: >-
+    A cover on a wheeled fire extinguisher wasn't properly secured. Rotor
+    wash blew it into the fenestron (tail rotor) as the helicopter lifted
+    into a hover with a patient on board. The pilot lost directional
+    control, and the helicopter spun and landed hard.
+  source: ntsb_carol
+  location: ERA16CA060
+  difficulty: easy
+
+- id: ACC-014
+  category: accident
+  question: >-
+    What caused the May 2008 air ambulance accident at Hiram, Georgia,
+    involving a Eurocopter AS350 B2?
+  expected_answer: >-
+    A main rotor starflex arm broke during engine run-up because maintenance
+    missed it in an inspection. The part had a 2,200-hour service life but
+    had been flown 586 hours past it, because the operator's records process
+    overlooked the life-limited component. The helicopter shook violently
+    and the tailboom buckled.
+  source: ntsb_carol
+  location: MIA08LA106
+  difficulty: easy
+
+- id: ACC-015
+  category: accident
+  question: >-
+    What caused the June 2019 air ambulance accident at Cobleskill, New York,
+    involving a Eurocopter EC135?
+  expected_answer: >-
+    The pilot lost situational awareness while taking off from a confined
+    landing zone. The helicopter drifted backward during a pedal turn, and
+    the main rotor struck tree branches around the zone, damaging the
+    antitorque gearbox. There was no mechanical problem.
+  source: ntsb_carol
+  location: GAA19CA405
+  difficulty: easy
