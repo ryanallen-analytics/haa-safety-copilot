@@ -1,7 +1,11 @@
 # HAA Safety Copilot eval set. Schema: src/haa_safety_copilot/eval_set.py
-# Categories and id prefixes: regulation REG-, guidance GUI-, accident ACC-, behavior BEH-.
-# Location formats: Subpart L 135.609(a)(1); AC 135-14B 3-4(d)(5); final rule 79 FR 9932;
-# NTSB case number DFW08FA062.
+# Categories and id prefixes: regulation REG-, guidance GUI-, accident ACC-,
+# behavior BEH-, multi_source MUL- (lists additional_sources), out_of_scope OOS-
+# (answerable: false; source/location optional).
+# Location formats: Subpart L 135.609(a)(1); AC 135-14B 3-4(d)(5); final rule
+# 79 FR 9932; NTSB case number DFW08FA062.
+# expected_answer = what a correct answer must contain; key_facts = the same as a
+# checklist; notes = true but optional.
 items:
 - id: BEH-001
   category: behavior
@@ -555,3 +559,145 @@ items:
   notes: >-
     Substantial damage to the antitorque gearbox; main rotor tips and three
     fan-in-fin blades damaged. No mechanical problem was found.
+
+- id: MUL-001
+  category: multi_source
+  question: >-
+    What exactly does our flight data monitoring system have to record, and
+    how much data does it need to hold?
+  expected_answer: >-
+    The rule requires an approved system capable of recording flight
+    performance data. The AC sets the minimum: latitude, longitude, barometric
+    altitude, and date/time, recorded once per second, with enough memory for
+    4 hours of flight time. Anything beyond that minimum, and how the data is
+    kept and used, is the operator's choice.
+  source: ecfr_part135_subpartL
+  location: "135.607"
+  additional_sources:
+  - source: ac_135-14b
+    location: 5-2(c)
+  difficulty: medium
+  key_facts:
+  - The rule requires an approved system capable of recording flight performance data
+  - Minimum parameters are latitude, longitude, barometric altitude, and date/time
+  - Recorded once per second, with memory for at least 4 hours of flight
+  - Additional parameters and data retention and use are up to the operator
+  notes: >-
+    Not asked: the system must take power from the most reliable bus without
+    jeopardizing essential or emergency loads (135.607(a)) and run from power-on
+    before takeoff to power-off after the flight (135.607(b)). A certified flight
+    data recorder also meets the requirement (AC 5-2(c)).
+
+- id: MUL-002
+  category: multi_source
+  question: >-
+    What does Part 135 require a preflight risk analysis to cover about
+    obstacles, and how did that play out in the October 2024 Owenton,
+    Kentucky, crash of a Bell 206?
+  expected_answer: >-
+    The rule requires the risk analysis to include flight considerations,
+    among them obstacles and terrain along the planned route and landing zone
+    conditions. At Owenton, the operator's worksheet told the pilot to consider
+    obstacles along the route but didn't list specific ones, and the landing
+    zone contact didn't brief a guyed tower about 900 ft from the touchdown
+    point because the pilot was "aware of where he was landing." The main rotor
+    struck one of the tower's guy wires and the helicopter broke up in flight.
+    The NTSB's probable cause was the wire strike, with the sun's angle
+    contributing; the worksheet wasn't among the causes.
+  source: ecfr_part135_subpartL
+  location: 135.617(a)(1)
+  additional_sources:
+  - source: ntsb_carol
+    location: ERA25FA005
+  difficulty: hard
+  key_facts:
+  - The rule requires covering obstacles and terrain along the route and landing zone conditions
+  - The worksheet named obstacles as a general consideration, not specific ones
+  - The tower wasn't mentioned in the landing zone briefing
+  - The probable cause was the guy wire strike, with the sun's angle contributing
+  notes: >-
+    The worksheet rated the flight mid-range risk and was approved by the
+    operations control center. The NTSB determines causes, not rule violations.
+
+- id: MUL-003
+  category: multi_source
+  question: >-
+    Should the patient's condition factor into our preflight risk analysis?
+    A critical patient seems like a reason to accept more risk.
+  expected_answer: >-
+    No. The rule's required risk analysis items are flight considerations
+    (obstacles, terrain, landing zone, fuel), human factors, weather, a
+    procedure for checking whether another operator declined the flight, and
+    risk mitigation with management approval above a set threshold. Patient
+    condition isn't one of them. The AC goes further: industry best practice is
+    to leave the patient's medical condition out of the risk analysis and not
+    brief the pilot in command on it before the decision. Flight decisions
+    should rest on the safety of the flight, not on how sick the patient is.
+  source: ecfr_part135_subpartL
+  location: 135.617(a)
+  additional_sources:
+  - source: ac_135-14b
+    location: 3-4(d)(5)
+  - source: ac_135-14b
+    location: 1-1(b)(1)
+  difficulty: medium
+  key_facts:
+  - Patient condition is not among the required risk analysis items in 135.617(a)
+  - The AC says to leave it out of the risk analysis
+  - The AC says the PIC shouldn't be briefed on it before deciding
+  - Flight decisions should be based on flight safety, not the patient's condition
+
+- id: MUL-004
+  category: multi_source
+  question: >-
+    Dispatch tells us another operator already turned this flight down. What
+    does our risk analysis have to do with that information?
+  expected_answer: >-
+    The rule requires a documented procedure for finding out whether another
+    HAA operator refused or rejected the flight request. The AC adds that the
+    procedure should also find out why, and the reason must be factored into the
+    risk assessment. Declines for reasons unrelated to the flight's risk, such
+    as a maintenance issue or no pilot available, shouldn't be counted. The
+    check can be as simple as asking the requester whether the flight was
+    declined before and why.
+  source: ecfr_part135_subpartL
+  location: 135.617(a)(4)
+  additional_sources:
+  - source: ac_135-14b
+    location: 3-4(d)(4)
+  difficulty: medium
+  key_facts:
+  - The rule requires a procedure to find out whether another operator declined the flight
+  - The AC says to find out the reason and factor it into the risk assessment
+  - Declines for maintenance or pilot availability shouldn't count
+  - Asking the requester is acceptable
+
+- id: MUL-005
+  category: multi_source
+  question: >-
+    Would Part 135 Subpart L have applied to the Maryland State Police
+    medevac flight that crashed near District Heights, Maryland, in
+    September 2008?
+  expected_answer: >-
+    No, for two reasons. Subpart L applies to certificate holders conducting
+    helicopter air ambulance operations, and the Maryland State Police flew
+    Trooper 2 as a public aircraft operation, not under a Part 135 certificate.
+    Subpart L also didn't exist yet: it was published in February 2014 and took
+    effect in April 2014, more than five years after the crash.
+  source: ecfr_part135_subpartL
+  location: 135.601(a)
+  additional_sources:
+  - source: ntsb_carol
+    location: MIA08MA203
+  - source: fr_2014-03689
+    location: 79 FR 9932
+  difficulty: hard
+  key_facts:
+  - Subpart L applies to certificate holders conducting HAA operations
+  - The Maryland State Police flight was a public aircraft operation
+  - Subpart L took effect in April 2014, after the September 2008 crash
+  notes: >-
+    The NTSB's finding on the lack of effective risk management corresponds to
+    the preflight risk analysis Subpart L later required (135.617). The pilot's
+    limited recent instrument experience is not something Subpart L addresses:
+    135.603 requires an instrument rating, not recent instrument flying.
