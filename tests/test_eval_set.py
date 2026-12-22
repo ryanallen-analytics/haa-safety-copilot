@@ -23,6 +23,30 @@ def make_item(**overrides) -> dict:
     return fields
 
 
+def make_multi(**overrides) -> dict:
+    fields = {
+        "id": "MUL-001",
+        "category": "multi_source",
+        "source": "ecfr_part135_subpartL",
+        "location": "135.617(a)(1)",
+        "additional_sources": [{"source": "ntsb_carol", "location": "ERA25FA005"}],
+    }
+    fields.update(overrides)
+    return make_item(**fields)
+
+
+def make_out_of_scope(**overrides) -> dict:
+    fields = {
+        "id": "OOS-001",
+        "category": "out_of_scope",
+        "source": None,
+        "location": None,
+        "answerable": False,
+    }
+    fields.update(overrides)
+    return make_item(**fields)
+
+
 def write_items(tmp_path: Path, items: list[dict]) -> Path:
     path = tmp_path / "eval_set.yaml"
     path.write_text(yaml.safe_dump({"items": items}), encoding="utf-8")
@@ -33,6 +57,8 @@ def test_valid_item_defaults_to_answerable():
     item = EvalItem.model_validate(make_item())
     assert item.answerable is True
     assert item.category == "regulation"
+    assert item.additional_sources == []
+    assert item.key_facts == []
 
 
 @pytest.mark.parametrize(
@@ -87,6 +113,75 @@ def test_valid_locations_per_source(overrides):
     EvalItem.model_validate(make_item(**overrides))
 
 
+def test_valid_multi_source_item():
+    item = EvalItem.model_validate(make_multi())
+    assert [c.location for c in item.additional_sources] == ["ERA25FA005"]
+
+
+@pytest.mark.parametrize(
+    "overrides, message",
+    [
+        ({"additional_sources": []}, "at least one additional source"),
+        (
+            {
+                "additional_sources": [
+                    {"source": "ecfr_part135_subpartL", "location": "135.617(a)(1)"}
+                ]
+            },
+            "listed twice",
+        ),
+        (
+            {"additional_sources": [{"source": "ntsb_carol", "location": "3-4(h)"}]},
+            "doesn't look like",
+        ),
+    ],
+)
+def test_invalid_multi_source_items(overrides, message):
+    with pytest.raises(ValidationError, match=message):
+        EvalItem.model_validate(make_multi(**overrides))
+
+
+def test_only_multi_source_items_have_additional_sources():
+    extra = [{"source": "ntsb_carol", "location": "ERA25FA005"}]
+    with pytest.raises(ValidationError, match="only multi_source"):
+        EvalItem.model_validate(make_item(additional_sources=extra))
+
+
+def test_valid_out_of_scope_item_needs_no_source():
+    item = EvalItem.model_validate(make_out_of_scope())
+    assert item.source is None
+    assert item.location is None
+
+
+@pytest.mark.parametrize(
+    "overrides, message",
+    [
+        ({"answerable": True}, "answerable: false"),
+        ({"source": "ac_135-14b"}, "both source and location"),
+    ],
+)
+def test_invalid_out_of_scope_items(overrides, message):
+    with pytest.raises(ValidationError, match=message):
+        EvalItem.model_validate(make_out_of_scope(**overrides))
+
+
+def test_answerable_categories_need_a_source_and_location():
+    with pytest.raises(ValidationError, match="needs a source and a location"):
+        EvalItem.model_validate(make_item(location=None))
+
+
+def test_only_behavior_and_out_of_scope_items_can_be_unanswerable():
+    with pytest.raises(ValidationError, match="must be answerable"):
+        EvalItem.model_validate(make_item(answerable=False))
+
+
+def test_key_facts_are_kept_and_blank_ones_rejected():
+    item = EvalItem.model_validate(make_item(key_facts=["  fact one ", "fact two"]))
+    assert item.key_facts == ["fact one", "fact two"]
+    with pytest.raises(ValidationError, match="blank entries"):
+        EvalItem.model_validate(make_item(key_facts=["fact", "  "]))
+
+
 def test_load_eval_set(tmp_path):
     path = write_items(tmp_path, [make_item(), make_item(id="REG-002")])
     assert [item.id for item in load_eval_set(path)] == ["REG-001", "REG-002"]
@@ -122,4 +217,4 @@ def test_load_missing_file(tmp_path):
 
 def test_committed_eval_set_is_valid():
     items = load_eval_set(REPO_EVAL_SET)
-    assert len(items) >= 2
+    assert len(items) >= 32
