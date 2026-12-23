@@ -701,3 +701,159 @@ items:
     the preflight risk analysis Subpart L later required (135.617). The pilot's
     limited recent instrument experience is not something Subpart L addresses:
     135.603 requires an instrument rating, not recent instrument flying.
+
+- id: MUL-006
+  category: multi_source
+  question: >-
+    On a PinS copter approach, what's the difference between a segment marked
+    "Proceed VFR" and one marked "Proceed visually"?
+  expected_answer: >-
+    With "Proceed VFR," the flight transitions from IFR to VFR after the missed
+    approach point, and Part 135's VFR weather minimums for that transition
+    apply, which depend on the distance from the missed approach point to the
+    landing area. With "Proceed visually," the flight remains IFR from the
+    missed approach point to the heliport, and the ceiling and visibility limits
+    published on the approach procedure apply instead.
+  source: ecfr_part135_subpartL
+  location: 135.613(a)
+  additional_sources:
+  - source: ac_135-14b
+    location: 3-3(b)(1)
+  - source: ac_135-14b
+    location: 3-3(b)(2)
+  difficulty: medium
+  key_facts:
+  - With "Proceed VFR" the flight transitions from IFR to VFR
+  - The VFR minimums for that transition are in 135.613(a) and depend on distance from the missed approach point
+  - With "Proceed visually" the flight remains IFR to the heliport
+  - With "Proceed visually" the ceiling and visibility published on the approach procedure apply
+  notes: >-
+    135.613(a) minimums: landing area 1 NM or less from the missed approach
+    point on a "Proceed VFR" PinS approach, at least 1 statute mile flight
+    visibility and the chart ceiling ((a)(1)); 3 NM or less otherwise, a
+    600-foot ceiling with 2 statute miles by day or 3 by night ((a)(2)); more
+    than 3 NM, the airspace class minimums ((a)(3)). The night 1-3 NM case is
+    tested in REG-010.
+
+- id: MUL-007
+  category: multi_source
+  question: >-
+    What does an operations control specialist have to do with the pilot's
+    preflight risk analysis, and did that happen before the August 2023 air
+    ambulance accident near Carthage, Illinois, in a Bell 206?
+  expected_answer: >-
+    The rule requires the specialist to take part in the pilot's preflight risk
+    analysis by making sure the pilot completed all required items on the
+    worksheet, confirming and verifying all entries, helping the pilot mitigate
+    any identified risk before takeoff, and acknowledging in writing, with the
+    date and time, that the worksheet was accurately completed and that in their
+    professional judgment the flight can be conducted safely. At Carthage, the
+    pilot completed the risk assessment just before the flight with a low risk
+    score, and the operator's operations control specialist reviewed and
+    acknowledged it.
+  source: ecfr_part135_subpartL
+  location: 135.619(a)(4)
+  additional_sources:
+  - source: ntsb_carol
+    location: CEN23LA350
+  difficulty: medium
+  key_facts:
+  - The specialist makes sure the pilot completed all required worksheet items
+  - The specialist confirms and verifies the entries
+  - The specialist helps mitigate identified risks before takeoff
+  - The specialist acknowledges in writing, with date and time, that the worksheet is accurate and the flight can be conducted safely
+  - At Carthage the specialist reviewed and acknowledged the pilot's low-risk assessment
+  notes: >-
+    The operator's risk assessment program didn't include moon altitude or
+    brightness, though its daily crew briefing form captured them; the low moon
+    angle contributed to the accident.
+
+- id: MUL-008
+  category: multi_source
+  question: >-
+    When does FAA guidance say a flight authorization should be reconsidered,
+    and what changed during the June 2013 air ambulance flight near Manchester,
+    Kentucky, in a Bell 206L-1?
+  expected_answer: >-
+    AC 135-14B says material changes in any of the major risk factors should
+    trigger reconsideration of the flight authorization, especially
+    deteriorating weather or other environmental conditions, or a deteriorating
+    patient condition that leads to an unplanned diversion. During the
+    Manchester flight the weather changed: an updated forecast saying fog or low
+    stratus was possible, with visibility near or below airport minimums, came
+    out about 10 minutes before the accident, after the flight had departed, and
+    patchy fog formed near the helipad.
+  source: ac_135-14b
+  location: 3-4(h)
+  additional_sources:
+  - source: ntsb_carol
+    location: ERA13FA273
+  difficulty: medium
+  key_facts:
+  - Material changes in major risk factors should trigger reconsideration of the flight authorization
+  - Deteriorating weather is named as a trigger
+  - At Manchester an updated forecast for possible fog came out about 10 minutes before the accident, after departure
+  - Patchy fog formed near the helipad
+  notes: >-
+    The record doesn't say whether the updated forecast reached the pilot or
+    whether anyone reconsidered the flight; don't claim either. The forecast
+    issued about 3 hours earlier anticipated visual conditions. The flight
+    departed about 2259 local. Related: ACC-002 tests the forecast and fog on
+    their own.
+
+- id: MUL-009
+  category: multi_source
+  question: >-
+    Does Subpart L require HAA pilots to have recent instrument experience? The
+    pilot in the June 2013 Manchester, Kentucky, accident was instrument rated.
+  expected_answer: >-
+    No. 135.603 requires the pilot in command to meet 135.243 and hold a
+    helicopter instrument rating, or an airline transport pilot certificate with
+    a category and class rating for that aircraft not limited to VFR. It doesn't
+    address recent instrument flying, and it applies only after April 24, 2017,
+    so it didn't cover the 2013 flight. The NTSB noted that the Manchester pilot
+    was instrument rated but hadn't logged recent instrument time.
+  source: ecfr_part135_subpartL
+  location: "135.603"
+  additional_sources:
+  - source: ntsb_carol
+    location: ERA13FA273
+  difficulty: hard
+  key_facts:
+  - 'No: Subpart L requires an instrument rating or ATP certificate, not recent instrument experience'
+  - The requirement applies after April 24, 2017, so not to the 2013 flight
+  - The Manchester pilot was instrument rated but hadn't logged recent instrument time
+  notes: >-
+    Instrument recency rules are outside Subpart L and aren't in the corpus.
+    AC 135-14B 2-4(a) summarizes 135.603 as a rotary-wing instrument rating or
+    ATP. The Manchester pilot held a commercial certificate with helicopter and
+    instrument helicopter ratings.
+
+- id: MUL-010
+  category: multi_source
+  question: >-
+    The helicopter in the October 2024 air ambulance crash near Owenton,
+    Kentucky, had HTAWS. Is HTAWS required, and what did the NTSB say about
+    relying on it?
+  expected_answer: >-
+    Yes. After April 24, 2017, no one may operate a helicopter in HAA operations
+    unless it has an HTAWS meeting TSO-C194 and Section 2 of RTCA DO-309, so it
+    was required on the 2024 flight. The NTSB said the HTAWS could have warned
+    the pilot visually and aurally that he was close to the tower, but avionics
+    aren't meant to be the sole source of information for keeping clear of
+    terrain and obstacles.
+  source: ecfr_part135_subpartL
+  location: 135.605(a)
+  additional_sources:
+  - source: ntsb_carol
+    location: ERA25FA005
+  difficulty: medium
+  key_facts:
+  - HTAWS is required in HAA helicopters after April 24, 2017
+  - The requirement applied to the 2024 flight
+  - The HTAWS could have warned the pilot about the tower
+  - Avionics aren't meant to be the sole means of keeping clear of terrain and obstacles
+  notes: >-
+    The investigation couldn't determine how the pilot typically used the HTAWS
+    (single-pilot operation). The avionics pilot's guide also says the system
+    must not be the sole source for terrain and obstacle separation.
