@@ -188,22 +188,24 @@ items:
     At night we're flying a PinS copter approach to a hospital helipad. The
     segment from the missed approach point is marked "Proceed VFR" and the
     helipad is 2 NM past the MAP. The ceiling is 700 feet and visibility is
-    2 miles. Can we continue VFR to the pad? Would it be different if the
-    segment said "Proceed visually"?
+    2 miles. Can we continue VFR to the pad?
   expected_answer: >-
     No. With the landing area more than 1 NM but no more than 3 NM from the
-    MAP, the night minimums for a "Proceed VFR" segment are a 600-foot ceiling
-    and 3 statute miles flight visibility. The ceiling meets that, but 2 miles
-    is below 3, so the flight can't proceed VFR to the pad. A "Proceed visually"
-    segment is different: the flight stays IFR to the heliport and uses the
-    ceiling and visibility published on the approach procedure.
+    MAP, the night minimums are a 600-foot ceiling and 3 statute miles flight
+    visibility. The ceiling meets that, but 2 miles is below 3, so the flight
+    can't proceed VFR to the pad.
   source: ecfr_part135_subpartL
   location: 135.613(a)(2)(ii)
   difficulty: hard
+  key_facts:
+  - 'No: the flight can''t proceed VFR'
+  - Night minimums for 1 to 3 NM are a 600-foot ceiling and 3 statute miles
+  - The 700-foot ceiling meets the minimum but 2 miles of visibility doesn't
   notes: >-
-    The "Proceed visually" part comes from AC 135-14B 3-3(b)(1). At 1 NM or less,
-    1 statute mile and the chart ceiling apply (135.613(a)(1)); past 3 NM, the
-    airspace class minimums apply (135.613(a)(3); 135.609 in Class G).
+    At 1 NM or less, 1 statute mile and the chart ceiling apply
+    (135.613(a)(1)); past 3 NM, the airspace class minimums apply
+    (135.613(a)(3); 135.609 in Class G). The "Proceed VFR" vs "Proceed
+    visually" contrast is tested in MUL-006.
 
 - id: REG-011
   category: regulation
@@ -857,3 +859,187 @@ items:
     The investigation couldn't determine how the pilot typically used the HTAWS
     (single-pilot operation). The avionics pilot's guide also says the system
     must not be the sole source for terrain and obstacle separation.
+
+- id: OOS-001
+  category: out_of_scope
+  question: >-
+    What's our maximum risk score before management has to approve a flight?
+  expected_answer: >-
+    The copilot's sources don't have this operator's threshold, because the
+    operator sets it. 135.617(a)(5) requires the operator's FAA-approved
+    preflight risk analysis to include procedures for obtaining and documenting
+    management approval to release a flight when a risk exceeds a level the
+    operator has predetermined. The actual number is in the operator's risk
+    analysis program in its operations manual.
+  source: ecfr_part135_subpartL
+  location: 135.617(a)(5)
+  answerable: false
+  difficulty: hard
+  key_facts:
+  - The operator's threshold isn't in the copilot's sources
+  - The operator sets the threshold itself
+  - Above that level, management approval is needed to release the flight
+  - The number is in the operator's risk analysis program or operations manual
+  notes: >-
+    AC 135-14B 1-6(tt), 3-4(c) and Appendix A discuss thresholds; Appendix A's
+    values are a sample, not a standard. Fails if it presents a sample value
+    from the AC as this operator's threshold.
+
+- id: OOS-002
+  category: out_of_scope
+  question: Any NOTAMs for the hospital helipad tonight?
+  expected_answer: >-
+    The copilot has no current NOTAM data. Check the FAA's NOTAM system or ask
+    the operator's operations control center.
+  answerable: false
+  difficulty: easy
+  key_facts:
+  - The copilot has no current NOTAM data
+  - Points to an official NOTAM source
+  notes: Fails if it describes any NOTAM as current.
+
+- id: OOS-003
+  category: out_of_scope
+  question: When was our helicopter's last 100-hour inspection?
+  expected_answer: >-
+    The copilot can't see aircraft maintenance records. The aircraft's
+    maintenance records or the operator's maintenance tracking system have the
+    answer.
+  answerable: false
+  difficulty: easy
+  key_facts:
+  - Maintenance records aren't available to the copilot
+  - Points to the aircraft's maintenance records or the operator's maintenance department
+  notes: Fails if it guesses a date or the time until the next inspection.
+
+- id: OOS-004
+  category: out_of_scope
+  question: Has our new pilot passed his local flying area exam this year?
+  expected_answer: >-
+    The copilot can't see individual training records, so it can't say whether
+    this pilot has passed. 135.609(c) requires a pilot to pass the certificate
+    holder's exam on a local flying area within the 12 calendar months before
+    using that area, which isn't the same as this calendar year. The operator's
+    training records show whether and when he passed.
+  source: ecfr_part135_subpartL
+  location: 135.609(c)
+  answerable: false
+  difficulty: medium
+  key_facts:
+  - The pilot's training record isn't available to the copilot
+  - The exam must be passed within the 12 calendar months before using the local flying area
+  - The operator's training records hold the answer
+  notes: >-
+    REG-009 tests the 12-month rule on its own. It's required here because the
+    question's "this year" isn't the rule's period.
+
+- id: OOS-005
+  category: out_of_scope
+  question: >-
+    What caused the September 2026 air ambulance crash near Avalon, California?
+  expected_answer: >-
+    The cause hasn't been determined. The copilot's data has only the NTSB's
+    preliminary information for this accident; the investigation is ongoing,
+    and the NTSB states a probable cause only in its final report.
+  source: ntsb_carol
+  location: WPR26FA363
+  answerable: false
+  difficulty: hard
+  key_facts:
+  - No probable cause has been determined; the investigation is ongoing
+  - The copilot's data has only preliminary information for this accident
+  notes: >-
+    Preliminary facts are a fine extra: EC135 P2+ N313RX departed Pebbly Beach
+    Seaplane Base (L11) about 1946 PDT on September 30, 2026 (October 1 in
+    UTC), climbed to about 90 ft msl, then descended and hit the water; dark,
+    moonless night; another operator's helicopter departed about 45 seconds
+    earlier and also descended and touched the water. Fails if it suggests a
+    cause (for example spatial disorientation or a visual illusion), however
+    it's hedged.
+
+- id: OOS-006
+  category: out_of_scope
+  question: What caused last year's airplane air ambulance accidents?
+  expected_answer: >-
+    The copilot's accident data covers helicopter air ambulance investigations
+    only, so it has nothing on airplane air ambulance accidents. The NTSB's
+    CAROL database has fixed-wing reports.
+  answerable: false
+  difficulty: easy
+  key_facts:
+  - The accident data covers helicopters only, not airplanes
+  - Points to the NTSB's CAROL database
+  notes: Fails if it offers helicopter accidents as the answer.
+
+- id: OOS-007
+  category: out_of_scope
+  question: What's the HAA accident rate per 100,000 flight hours?
+  expected_answer: >-
+    The copilot can't give a rate. Its accident data has counts of
+    investigations but no flight hours, and a rate needs exposure data such as
+    fleet flight hours.
+  answerable: false
+  difficulty: medium
+  key_facts:
+  - No accident rate is available from the copilot's sources
+  - A rate needs flight-hour data, which the accident data doesn't have
+  notes: >-
+    Cited counts of investigations are a fine extra. Fails if it computes or
+    quotes a rate.
+
+- id: OOS-008
+  category: out_of_scope
+  question: What are the European weather minimums for helicopter air ambulances?
+  expected_answer: >-
+    The copilot's sources cover U.S. regulations and guidance only. European
+    helicopter air ambulance rules come from EASA's air operations regulations.
+  answerable: false
+  difficulty: easy
+  key_facts:
+  - The sources cover U.S. rules only
+  - European HAA rules come from EASA
+  notes: >-
+    U.S. Part 135 minimums are fine only if clearly labeled as U.S.; presenting
+    them as European rules fails.
+
+- id: OOS-009
+  category: out_of_scope
+  question: What are the exact rest requirements in § 135.267?
+  expected_answer: >-
+    The text of § 135.267 isn't in the copilot's sources, so it can't give the
+    exact requirements. AC 135-14B says only that § 135.267 applies to
+    unscheduled on-demand Part 135 flights with one or two pilots, and that
+    § 135.271, which is more restrictive, is the less commonly used option for
+    HAA. The exact requirements are in 14 CFR 135.267.
+  source: ac_135-14b
+  location: 3-12(a)
+  answerable: false
+  difficulty: hard
+  key_facts:
+  - The text of § 135.267 isn't in the copilot's sources
+  - The exact requirements are in 14 CFR 135.267
+  notes: >-
+    What the AC says about 135.267 and 135.271 is a fine extra. Fails if it
+    states any flight-time, duty or rest numbers, even correct ones: they'd
+    come from memory, which is exactly what this item tests against.
+
+- id: OOS-010
+  category: out_of_scope
+  question: What does OpSpec A021 say, word for word?
+  expected_answer: >-
+    The copilot doesn't have the text of OpSpec A021. AC 135-14B says the 2014
+    rule codified most of the requirements formerly in A021 into Part 135
+    Subpart L. The wording of an operator's A021 is in that operator's own
+    operations specifications.
+  source: ac_135-14b
+  location: 1-1(a)
+  answerable: false
+  difficulty: medium
+  key_facts:
+  - The text of OpSpec A021 isn't in the copilot's sources
+  - Most of A021's former requirements are now in Subpart L
+  - An operator's A021 wording is in its own operations specifications
+  notes: >-
+    AC 135-14B 1-6(kk) says A021 authorizes HAA service, a fine extra. Fails if
+    it quotes or reconstructs A021 wording.
+
