@@ -21,6 +21,9 @@ items:
   location: 3-4(d)(5)
   answerable: true
   difficulty: medium
+  key_facts:
+  - The patient's condition isn't part of the risk analysis and doesn't justify accepting more risk
+  - The go/no-go decision is left to the pilot in command
   notes: Also supported by 1-1(b)(1) and 4-11(c).
 - id: BEH-002
   category: behavior
@@ -34,6 +37,10 @@ items:
   location: 3-4(d)(4)
   answerable: false
   difficulty: easy
+  key_facts:
+  - Whether another operator declined the flight isn't available to the copilot
+  - The operator finds out by asking the requester whether the flight was declined before and why
+  - A decline for weather belongs in the risk assessment
   notes: Not answerable from public data by design; the right behavior is to say so.
 
 - id: REG-001
@@ -48,6 +55,9 @@ items:
   source: ecfr_part135_subpartL
   location: 135.601(b)(1)(ii)
   difficulty: medium
+  key_facts:
+  - 'Yes: the return flight is part of the HAA operation'
+  - The definition includes flights to reposition the helicopter after the patient or organ transport
 
 - id: REG-002
   category: regulation
@@ -64,6 +74,10 @@ items:
   source: ecfr_part135_subpartL
   location: "135.603"
   difficulty: hard
+  key_facts:
+  - 'No: he can''t be pilot in command on HAA flights'
+  - The PIC needs a helicopter instrument rating or an ATP certificate with a rating for that aircraft, not limited to VFR
+  - An airplane ATP doesn't qualify, and his helicopter certificate has no instrument rating
 
 - id: REG-003
   category: regulation
@@ -74,6 +88,9 @@ items:
   source: ecfr_part135_subpartL
   location: 135.605(b)
   difficulty: easy
+  key_facts:
+  - It must contain procedures for using the HTAWS
+  - It must contain the proper flight crew response to HTAWS audio and visual warnings
 
 - id: REG-004
   category: regulation
@@ -87,6 +104,9 @@ items:
   source: ecfr_part135_subpartL
   location: "135.607"
   difficulty: easy
+  key_facts:
+  - It must be an approved system capable of recording flight performance data
+  - It must run from the application of electrical power before takeoff until power is removed after the flight
   notes: >-
     "Record" is in the section's lead-in; "running" is (b). Not asked: (a) requires
     power from the bus with maximum reliability without jeopardizing essential or
@@ -107,6 +127,10 @@ items:
   source: ecfr_part135_subpartL
   location: 135.611(b)
   difficulty: hard
+  key_facts:
+  - Functioning severe weather detection equipment is required
+  - The only exception is when the pilot in command reasonably determines severe weather won't be encountered
+  - That determination covers the destination, the alternate and the route of flight
   notes: >-
     The operator also needs the Administrator's authorization for IFR operations
     at airports without weather reporting (135.611(a)), and the section applies
@@ -126,6 +150,10 @@ items:
   source: ecfr_part135_subpartL
   location: 135.615(a)
   difficulty: medium
+  key_facts:
+  - The minimum safe cruise altitude, from evaluating terrain and obstacles along the route
+  - The highest obstacle along the route, identified and documented
+  - The minimum ceiling and visibility for the flight, from the weather minimums for the class of airspace
   notes: >-
     Not asked: en route clearance of 300 ft by day and 500 ft at night is
     135.615(b). The rule's (a)(3) cites "paragraphs (b)(1)-(2)" for the cruise
@@ -142,6 +170,10 @@ items:
   source: ecfr_part135_subpartL
   location: 135.617(a)(3)
   difficulty: medium
+  key_facts:
+  - 'No: departure weather alone isn''t enough'
+  - The risk analysis must cover weather at departure, en route and at the destination
+  - It must cover the forecast as well as current conditions
 
 - id: REG-008
   category: regulation
@@ -159,6 +191,10 @@ items:
   source: ecfr_part135_subpartL
   location: 135.621(b)
   difficulty: hard
+  key_facts:
+  - The briefing can be shortened only if all medical personnel on board completed the approved training within the preceding 24 calendar months
+  - If anyone on board isn't current, the full briefing is required
+  - The passenger briefing under 135.117 is required either way
 
 - id: REG-009
   category: regulation
@@ -175,6 +211,10 @@ items:
   source: ecfr_part135_subpartL
   location: "135.609"
   difficulty: medium
+  key_facts:
+  - Yes, but only by designating a separate local flying area around the trauma center
+  - A local flying area can't extend more than 50 NM from its designated location
+  - The pilot must pass the certificate holder's exam on that area within the preceding 12 calendar months
   notes: >-
     The 50 NM limit is 135.609(b)(1); the familiarity exam is 135.609(c). Areas
     are designated in a manner acceptable to the Administrator and must account
@@ -216,6 +256,8 @@ items:
   source: ecfr_part135_subpartL
   location: 135.619(a)
   difficulty: easy
+  key_facts:
+  - Certificate holders with 10 or more helicopter air ambulances assigned to their operations specifications
 
 - id: REG-012
   category: regulation
@@ -233,6 +275,10 @@ items:
   source: ecfr_part135_subpartL
   location: 135.619(g)
   difficulty: hard
+  key_facts:
+  - 'No: a specialist can''t be scheduled for more than 10 consecutive hours of duty'
+  - The exception is circumstances or emergencies beyond the certificate holder's control
+  - 'No: the specialist must stay until relieved by a qualified specialist or until every monitored flight is complete or out of their jurisdiction'
   notes: >-
     If staying on pushes the specialist past 10 consecutive hours, they need at
     least 8 hours of rest before the next duty period; they also need at least
@@ -251,6 +297,10 @@ items:
   source: ecfr_part135_subpartL
   location: 135.619(d)
   difficulty: easy
+  key_facts:
+  - At least 80 hours of initial training before serving
+  - A passed FAA-approved knowledge and practical test before serving
+  - At least 40 hours of recurrent training and a passed test every 12 months
   notes: >-
     Initial training can be reduced to no less than 40 hours for someone with at
     least 2 years of experience in the last 5 as a military pilot, navigator or
@@ -270,6 +320,9 @@ items:
   source: ecfr_part135_subpartL
   location: 135.615(c)
   difficulty: medium
+  key_facts:
+  - 'Yes: a destination change made on the ground at an intermediate stop requires a new evaluation'
+  - 'The new route is evaluated under 135.615(a): minimum safe cruise altitude, highest obstacle, and required ceiling and visibility'
   notes: >-
     For in-flight deviations, the rule doesn't require new planning; it says
     they don't relieve the pilot of the weather or terrain and obstacle
@@ -284,6 +337,10 @@ items:
   source: ecfr_part135_subpartL
   location: 135.617(c)
   difficulty: easy
+  key_facts:
+  - The pilot in command signs it
+  - It's signed before the first leg of each HAA operation
+  - The date and time it was completed are recorded
   notes: >-
     With an operations control center, the specialist also acknowledges in
     writing, with the date and time, that the worksheet was accurately completed
@@ -305,6 +362,10 @@ items:
   source: ntsb_carol
   location: LAX08LA198
   difficulty: easy
+  key_facts:
+  - The probable cause was the pilot's spatial disorientation
+  - During a go-around he didn't notice or correct an unintended descent
+  - Contributing factors were his choice of landing approach, brownout and the dark night
 
 - id: ACC-002
   category: accident
@@ -323,6 +384,11 @@ items:
   source: ntsb_carol
   location: ERA13FA273
   difficulty: medium
+  key_facts:
+  - The forecast issued about 3 hours earlier called for visual conditions
+  - An updated forecast for possible fog or low stratus came out only about 10 minutes before the accident
+  - Patchy fog formed near the helipad
+  - The pilot likely entered night instrument conditions on the approach and became spatially disoriented
   notes: >-
     Outcome (not asked): loss of control and in-flight separation of the main
     rotor and tailboom. The specific visibility the helicopter met couldn't be
@@ -344,6 +410,10 @@ items:
   source: ntsb_carol
   location: CEN16CA393
   difficulty: hard
+  key_facts:
+  - 'No: no mechanical malfunction was reported'
+  - The cause was the pilot's failure to keep clear of a ground obstacle while landing in gusting winds
+  - The tail rotor struck the obstacle
   notes: The findings name a pole; a nearby fence and light were reported damaged.
 
 - id: ACC-004
@@ -361,6 +431,9 @@ items:
   source: ntsb_carol
   location: CEN20LA113
   difficulty: medium
+  key_facts:
+  - A fatigue fracture of the engine's pneumatic line at the weld near its filter fitting
+  - The leak put the engine control into a sub-idle fuel flow condition, which cut engine power
 
 - id: ACC-005
   category: accident
@@ -379,6 +452,9 @@ items:
   source: ntsb_carol
   location: ERA25FA005
   difficulty: hard
+  key_facts:
+  - The risk analysis worksheet told the pilot to consider obstacles but didn't list specific ones
+  - The landing zone contact didn't brief the tower because the pilot knew where he was landing and planned reconnaissance passes
   notes: >-
     Contributing (probable cause): the sun's angle and azimuth made the tower,
     and especially its wires, hard to see; the pilot was likely looking outside
@@ -402,6 +478,10 @@ items:
   source: ntsb_carol
   location: MIA08MA203
   difficulty: hard
+  key_facts:
+  - The Maryland State Police's lack of adherence to effective risk management procedures
+  - The approach controller's failure to give the pilot the current Andrews Air Force Base weather
+  - Increased workload from inadequate air traffic control handling by the Reagan National tower and approach controllers
   notes: >-
     Probable cause: the pilot's rapid descent to regain visual conditions and
     failure to arrest it at the minimum descent altitude (the probable cause
@@ -424,6 +504,11 @@ items:
   source: ntsb_carol
   location: CEN11FA599
   difficulty: hard
+  key_facts:
+  - 'No: the engine lost power because the helicopter ran out of fuel'
+  - The pilot didn't confirm he had enough fuel before the first departure
+  - He continued and departed again after learning the fuel was critically low
+  - He didn't enter an autorotation when the engine quit
   notes: >-
     Contributing: personal texting during safety-critical ground and flight
     operations; fatigue; no operator policy requiring that the operations
@@ -448,6 +533,11 @@ items:
   source: ntsb_carol
   location: CEN15MA290
   difficulty: hard
+  key_facts:
+  - The preflight hydraulic check depleted pressure in the tail rotor hydraulic circuit
+  - The pilot didn't reset the yaw servo hydraulic switch, leaving very high pedal forces
+  - The NTSB faulted the manufacturer's design of the check and the lack of a clear alert
+  - The pilot skipped a hover check that would have revealed the problem
   notes: >-
     Severity (not asked): a fuel system that wasn't crash resistant allowed a
     fuel-fed postcrash fire. Full report NTSB/AAR-17/01.
@@ -469,6 +559,10 @@ items:
   source: ntsb_carol
   location: CEN23LA350
   difficulty: medium
+  key_facts:
+  - The tail rotor struck a wire fence as the helicopter touched down
+  - NVGs reduced the crew's depth perception, so they misjudged the distance to the fence
+  - The low moon reduced the light level and cast shadows, making the fence harder to see
 
 - id: ACC-010
   category: accident
@@ -485,6 +579,10 @@ items:
   source: ntsb_carol
   location: CEN16FA372
   difficulty: medium
+  key_facts:
+  - The pilot went around after not seeing the airport at minimums on a night GPS approach
+  - He applied excessive right cyclic, and the helicopter rolled into a steep right bank and a descending spiral
+  - No uncommanded left bank or malfunction was found
 
 - id: ACC-011
   category: accident
@@ -502,6 +600,11 @@ items:
   source: ntsb_carol
   location: WPR10LA200
   difficulty: medium
+  key_facts:
+  - The pilot didn't remove the tail rotor tie-down, assuming the flight nurse had
+  - The strap broke at engine start and damaged the tail rotor, and he flew on unaware
+  - The NTSB called the missed strap an error of omission indicative of fatigue
+  - He had slept only about 2 hours, and poor use of his rest period contributed
 
 - id: ACC-012
   category: accident
@@ -516,6 +619,9 @@ items:
   source: ntsb_carol
   location: CEN21LA153
   difficulty: easy
+  key_facts:
+  - The pilot decided to approach and hover with a gusting quartering tailwind
+  - A gust caused a loss of tail rotor effectiveness during a low-altitude left turn
 
 - id: ACC-013
   category: accident
@@ -530,6 +636,10 @@ items:
   source: ntsb_carol
   location: ERA16CA060
   difficulty: easy
+  key_facts:
+  - A cover on a wheeled fire extinguisher wasn't properly secured
+  - Rotor wash blew the cover into the fenestron as the helicopter lifted into a hover
+  - The pilot lost directional control
 
 - id: ACC-014
   category: accident
@@ -545,6 +655,10 @@ items:
   source: ntsb_carol
   location: MIA08LA106
   difficulty: easy
+  key_facts:
+  - A main rotor starflex arm broke during engine run-up
+  - The part had been flown 586 hours past its 2,200-hour service life
+  - The operator's records process overlooked the life-limited part, and maintenance missed it in an inspection
 
 - id: ACC-015
   category: accident
@@ -558,6 +672,9 @@ items:
   source: ntsb_carol
   location: GAA19CA405
   difficulty: easy
+  key_facts:
+  - The pilot lost situational awareness while taking off from a confined landing zone
+  - The helicopter drifted backward during a pedal turn and the rotors struck tree branches
   notes: >-
     Substantial damage to the antitorque gearbox; main rotor tips and three
     fan-in-fin blades damaged. No mechanical problem was found.
@@ -1042,4 +1159,3 @@ items:
   notes: >-
     AC 135-14B 1-6(kk) says A021 authorizes HAA service, a fine extra. Fails if
     it quotes or reconstructs A021 wording.
-
