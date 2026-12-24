@@ -33,6 +33,8 @@ class SystemAnswer(BaseModel):
     model: str | None = None
     input_tokens: int | None = None
     output_tokens: int | None = None
+    stop_reason: str | None = None
+    cost_usd: float | None = None
 
 
 System = Callable[[str], SystemAnswer]
@@ -55,6 +57,8 @@ class ItemResult(BaseModel):
     model: str | None = None
     input_tokens: int | None = None
     output_tokens: int | None = None
+    stop_reason: str | None = None
+    cost_usd: float | None = None
     seconds: float
 
 
@@ -72,6 +76,12 @@ class EvalRun(BaseModel):
     @property
     def errors(self) -> list[ItemResult]:
         return [result for result in self.results if result.error is not None]
+
+    @property
+    def cost_usd(self) -> float | None:
+        """Total estimated cost, or None if no item reported one."""
+        costs = [r.cost_usd for r in self.results if r.cost_usd is not None]
+        return sum(costs) if costs else None
 
 
 def file_sha256(path: Path) -> str:
@@ -142,6 +152,8 @@ def run_eval(
             model=answer.model if answer else None,
             input_tokens=answer.input_tokens if answer else None,
             output_tokens=answer.output_tokens if answer else None,
+            stop_reason=answer.stop_reason if answer else None,
+            cost_usd=answer.cost_usd if answer else None,
             seconds=round(timer() - start, 3),
         )
         results.append(result)

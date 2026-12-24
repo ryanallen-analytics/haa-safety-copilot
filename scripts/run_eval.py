@@ -2,16 +2,23 @@
 
 Examples:
     uv run python scripts/run_eval.py --system always_decline
-    uv run python scripts/run_eval.py --system always_decline --ids REG-001 OOS-002
-    uv run python scripts/run_eval.py --system always_decline --limit 3
+    uv run python scripts/run_eval.py --system bare --limit 3
+    uv run python scripts/run_eval.py --system bare --ids REG-001 OOS-002
+
+The bare system calls the Anthropic API and needs ANTHROPIC_API_KEY in .env.
 """
 
 import argparse
+import os
 import sys
+from collections.abc import Callable
 from pathlib import Path
+
+from dotenv import load_dotenv
 
 from haa_safety_copilot.eval_runner import (
     ItemResult,
+    System,
     always_decline,
     file_sha256,
     run_eval,
@@ -21,13 +28,32 @@ from haa_safety_copilot.eval_runner import (
 from haa_safety_copilot.eval_set import Category, EvalSetError, load_eval_set
 
 REPO = Path(__file__).resolve().parent.parent
-SYSTEMS = {
-    "always_decline": always_decline,
+
+
+def make_bare() -> System:
+    # Imported here so always_decline runs without the SDK or an API key.
+    from haa_safety_copilot.baselines import make_bare_llm
+    from haa_safety_copilot.llm_client import LLMClient
+
+    load_dotenv(REPO / ".env")
+    if not os.getenv("ANTHROPIC_API_KEY"):
+        raise SystemExit("error: ANTHROPIC_API_KEY isn't set (check .env)")
+    return make_bare_llm(LLMClient())
+
+
+SYSTEMS: dict[str, Callable[[], System]] = {
+    "always_decline": lambda: always_decline,
+    "bare": make_bare,
 }
 
 
 def print_result(result: ItemResult) -> None:
-    status = "ERROR " + result.error if result.error else "ok"
+    if result.error:
+        status = "ERROR " + result.error
+    elif result.stop_reason == "max_tokens":
+        status = "ok (cut off at max_tokens)"
+    else:
+        status = "ok"
     print(f"{result.item_id}  {result.seconds:6.2f}s  {status}")
 
 
@@ -60,16 +86,22 @@ def main() -> int:
         print("error: no items selected", file=sys.stderr)
         return 2
 
+    system = SYSTEMS[args.system]()
     print(f"Running {len(selected)} of {len(items)} items on {args.system}")
     run = run_eval(
         selected,
-        SYSTEMS[args.system],
+        system,
         system_name=args.system,
         eval_set_sha256=file_sha256(args.eval_set),
         on_result=print_result,
     )
     path = save_run(run, args.out)
-    print(f"{len(run.results)} items, {len(run.errors)} errors -> {path}")
+    cut_off = sum(r.stop_reason == "max_tokens" for r in run.results)
+    cost = "n/a" if run.cost_usd is None else f"${run.cost_usd:.4f}"
+    print(
+        f"{len(run.results)} items, {len(run.errors)} errors, {cut_off} cut off, "
+        f"est. cost {cost} -> {path}"
+    )
     return 1 if run.errors else 0
 
 

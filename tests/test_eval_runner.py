@@ -49,7 +49,12 @@ ITEMS = [
 
 def echo(question: str) -> SystemAnswer:
     return SystemAnswer(
-        text=f"Answer to {question}", model="fake", input_tokens=10, output_tokens=5
+        text=f"Answer to {question}",
+        model="fake",
+        input_tokens=10,
+        output_tokens=5,
+        stop_reason="end_turn",
+        cost_usd=0.25,
     )
 
 
@@ -74,10 +79,12 @@ def test_run_records_every_item_in_order():
     assert first.answer == "Answer to Question REG-001?"
     assert first.error is None
     assert (first.model, first.input_tokens, first.output_tokens) == ("fake", 10, 5)
+    assert (first.stop_reason, first.cost_usd) == ("end_turn", 0.25)
     assert first.seconds == 0.25
     assert result.results[2].category is Category.OUT_OF_SCOPE
     assert result.results[2].answerable is False
     assert result.errors == []
+    assert result.cost_usd == 0.75
 
 
 def test_system_sees_only_the_question():
@@ -101,6 +108,7 @@ def test_a_failing_item_is_recorded_and_the_run_continues():
     assert [r.answer for r in result.results] == ["ok", None, "ok"]
     assert result.results[1].error == "TimeoutError: API timed out"
     assert [r.item_id for r in result.errors] == ["REG-002"]
+    assert result.cost_usd is None
 
 
 def test_on_result_is_called_for_each_item():
