@@ -176,10 +176,37 @@ def test_only_behavior_and_out_of_scope_items_can_be_unanswerable():
 
 
 def test_key_facts_are_kept_and_blank_ones_rejected():
-    item = EvalItem.model_validate(make_item(key_facts=["  fact one ", "fact two"]))
-    assert item.key_facts == ["fact one", "fact two"]
+    item = EvalItem.model_validate(make_item(key_facts=["  Fact one ", "Fact two"]))
+    assert item.key_facts == ["Fact one", "Fact two"]
     with pytest.raises(ValidationError, match="blank entries"):
-        EvalItem.model_validate(make_item(key_facts=["fact", "  "]))
+        EvalItem.model_validate(make_item(key_facts=["Fact", "  "]))
+
+
+@pytest.mark.parametrize(
+    "fact",
+    [
+        "135.613(a) sets the minimums",
+        "§ 135.267 isn't in the corpus",
+        "No: the flight can't proceed VFR",
+    ],
+)
+def test_key_facts_can_start_with_a_capital_digit_or_section_sign(fact):
+    EvalItem.model_validate(make_item(key_facts=[fact]))
+
+
+@pytest.mark.parametrize(
+    "fact",
+    [
+        "- The threshold isn't in the corpus",
+        "'\"Proceed VFR\" means the flight transitions'",
+        '"Proceed visually" keeps the flight IFR',
+        "accident.",
+        "(TSO) C-194 and RTCA DO-309 must be installed",
+    ],
+)
+def test_key_facts_reject_dashes_quotes_and_fragments(fact):
+    with pytest.raises(ValidationError, match="whole claim"):
+        EvalItem.model_validate(make_item(key_facts=[fact]))
 
 
 def test_load_eval_set(tmp_path):
@@ -217,4 +244,4 @@ def test_load_missing_file(tmp_path):
 
 def test_committed_eval_set_is_valid():
     items = load_eval_set(REPO_EVAL_SET)
-    assert len(items) >= 32
+    assert len(items) >= 52

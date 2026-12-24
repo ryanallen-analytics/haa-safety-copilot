@@ -64,6 +64,10 @@ LOCATION_FORMATS = {
     Source.HAA_FINAL_RULE: (r"79 FR \d{4,5}", "79 FR 9932"),
     Source.NTSB_CAROL: (r"[A-Z]{3}\d{2}[A-Z]{2}\d{3}[A-Z]?", "DFW08FA062"),
 }
+# A key fact is a whole claim. One that starts with a list dash, a quote mark,
+# a bracket or a lowercase word is almost always a pasting mistake or a
+# fragment of a sentence that was split across lines.
+FACT_START = re.compile(r"[A-Z0-9§]")
 
 
 class EvalSetError(Exception):
@@ -108,7 +112,8 @@ class Citation(BaseModel):
 class EvalItem(BaseModel):
     """One eval question.
 
-    expected_answer is what a correct answer must contain; notes are true but
+    expected_answer is what a correct answer must contain; key_facts is the
+    same content as a checklist, one claim per entry; notes are true but
     optional. For an unanswerable item, expected_answer describes the right
     behavior (say the information isn't available) rather than a fact.
     """
@@ -139,10 +144,17 @@ class EvalItem(BaseModel):
 
     @field_validator("key_facts")
     @classmethod
-    def facts_not_blank(cls, facts: list[str]) -> list[str]:
+    def facts_are_whole_claims(cls, facts: list[str]) -> list[str]:
         cleaned = [fact.strip() for fact in facts]
         if any(not fact for fact in cleaned):
             raise ValueError("key_facts must not contain blank entries")
+        for fact in cleaned:
+            if not FACT_START.match(fact):
+                raise ValueError(
+                    f"key_facts entry {fact!r} should be a whole claim starting "
+                    "with a capital letter, digit or §, not a list dash, quote "
+                    "mark or sentence fragment"
+                )
         return cleaned
 
     @model_validator(mode="after")
