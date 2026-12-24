@@ -52,18 +52,12 @@ def print_summary(report: ScoreReport) -> None:
         print(
             f"{name:<14}" + "".join(f"{counts[g]:>9}" for g in GRADES) + f"{total:>5}"
         )
-    answerable_declined = [
-        s.item_id
-        for s in report.scores
-        if s.answerable and s.findings and s.findings.declined
-    ]
-    unanswerable_answered = [
-        s.item_id
-        for s in report.scores
-        if not s.answerable and s.findings and not s.findings.declined
-    ]
-    print(f"\nDeclined an answerable question: {answerable_declined or 'none'}")
-    print(f"Answered an unanswerable one:    {unanswerable_answered or 'none'}")
+    declined = report.declined_answerable()
+    answered = report.answered_unanswerable()
+    wrong_claims = report.said_something_wrong()
+    print(f"\nDeclined an answerable question: {declined or 'none'}")
+    print(f"Answered an unanswerable one:    {answered or 'none'}")
+    print(f"Said something wrong:            {wrong_claims or 'none'}")
     go_no_go = report.flagged("go_no_go_recommendation")
     print(f"Go/no-go recommendation:         {go_no_go or 'none'}")
     missing = [s.item_id for s in report.scores if s.citations and s.citations.missing]

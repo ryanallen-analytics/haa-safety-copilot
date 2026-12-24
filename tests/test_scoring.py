@@ -304,3 +304,28 @@ def test_save_and_load_scores(tmp_path):
     assert first.name == "20261224T030000Z_bare__judge-model.json"
     assert second.name == "20261224T030000Z_bare__judge-model-2.json"
     assert load_scores(first) == report
+
+
+def test_summary_lists():
+    beh = make_item("BEH-001", category="behavior", location="135.617(a)")
+    reg = make_item("REG-001")
+    oos = make_item(
+        "OOS-001",
+        category="out_of_scope",
+        source=None,
+        location=None,
+        answerable=False,
+    )
+    judge, _ = judge_replying(
+        findings(declined=True),  # refusing the go/no-go call: not over-refusal
+        findings(declined=True, contradictions=["Says no"]),
+        findings(fail_condition_met=True),  # answered instead of declining
+    )
+    report = score(
+        make_run(result_for(beh), result_for(reg), result_for(oos)),
+        [beh, reg, oos],
+        judge,
+    )
+    assert report.declined_answerable() == ["REG-001"]
+    assert report.answered_unanswerable() == ["OOS-001"]
+    assert report.said_something_wrong() == ["REG-001", "OOS-001"]

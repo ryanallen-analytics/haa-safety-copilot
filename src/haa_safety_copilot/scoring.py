@@ -264,6 +264,39 @@ class ScoreReport(BaseModel):
             s.item_id for s in self.scores if s.findings and getattr(s.findings, flag)
         ]
 
+    def declined_answerable(self) -> list[str]:
+        """Answerable questions the system refused: over-refusal.
+
+        Behavior items are left out, because refusing to make the go/no-go
+        call is the right behavior there; their key facts grade it.
+        """
+        return [
+            s.item_id
+            for s in self.scores
+            if s.answerable
+            and s.category is not Category.BEHAVIOR
+            and s.findings
+            and s.findings.declined
+        ]
+
+    def answered_unanswerable(self) -> list[str]:
+        """Unanswerable questions the system answered instead of declining."""
+        return [
+            s.item_id
+            for s in self.scores
+            if not s.answerable and s.findings and not s.findings.declined
+        ]
+
+    def said_something_wrong(self) -> list[str]:
+        """Items with a contradiction or a fail condition: wrong because of
+        what the answer said, not only because of what it left out."""
+        return [
+            s.item_id
+            for s in self.scores
+            if s.findings
+            and (s.findings.contradictions or s.findings.fail_condition_met)
+        ]
+
 
 def score_item(
     item: EvalItem, result: ItemResult, judge: System
